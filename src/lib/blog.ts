@@ -7,6 +7,8 @@ const CONTENT_DIR = path.join(process.cwd(), "src/content/blog");
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Title de la page dans Google (facultatif, 60 caractères au plus). Le H1 reste `title`. */
+  seoTitle?: string;
   description: string;
   date: string;
   /** Date de dernière mise à jour significative (facultatif) */
@@ -30,6 +32,7 @@ export function getAllPosts(): BlogPost[] {
       return {
         slug,
         title: data.title ?? "",
+        seoTitle: data.seoTitle,
         description: data.description ?? "",
         date: data.date ?? "",
         updated: data.updated,
@@ -54,6 +57,7 @@ export function getPostBySlug(slug: string): {
     frontmatter: {
       slug,
       title: data.title ?? "",
+      seoTitle: data.seoTitle,
       description: data.description ?? "",
       date: data.date ?? "",
       updated: data.updated,

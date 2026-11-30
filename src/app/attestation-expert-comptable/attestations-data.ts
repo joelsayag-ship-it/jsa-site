@@ -222,9 +222,9 @@ export const ATTESTATIONS: Attestation[] = [
     prixMin: 400,
     delai: "72 h",
     express: false,
-    title: "Prévisionnel et business plan expert-comptable dès 400 € HT",
+    title: "Business plan prévisionnel expert-comptable : dès 400 € HT",
     description:
-      "Prévisionnel financier et business plan établis par un expert-comptable inscrit à l'Ordre, pour votre banque, Bpifrance ou vos associés. Dès 400 € HT, sous 72 h.",
+      "Prévisionnel financier établi par un expert-comptable inscrit à l'Ordre pour votre banque ou Bpifrance : CA, charges, trésorerie. Dès 400 € HT, sous 72 h.",
     h1: "Prévisionnel financier et business plan par un expert-comptable",
     intro:
       "Création de société, prêt bancaire, dossier Bpifrance : votre projet doit être chiffré. Le prévisionnel traduit vos hypothèses en chiffres (chiffre d'affaires, charges, résultat, trésorerie) et montre que le projet tient la route. Établi par un expert-comptable, il rassure votre banquier. Le contenu se décide à la carte avec vous, dès 400 € HT, remis sous 72 h après réception des éléments.",

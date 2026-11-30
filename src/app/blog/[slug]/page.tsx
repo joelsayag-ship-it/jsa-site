@@ -37,11 +37,11 @@ export async function generateMetadata({
     const { frontmatter: fm } = getPostBySlug(slug);
     const image = getArticleImage(fm);
     return {
-      title: `${fm.title} — JSA Expertise`,
+      title: fm.seoTitle ?? `${fm.title} — JSA Expertise`,
       description: fm.description,
       alternates: { canonical: `/blog/${slug}` },
       openGraph: {
-        title: fm.title,
+        title: fm.seoTitle ?? fm.title,
         description: fm.description,
         type: "article",
         url: `/blog/${slug}`,
@@ -53,7 +53,7 @@ export async function generateMetadata({
       },
       twitter: {
         card: "summary_large_image",
-        title: fm.title,
+        title: fm.seoTitle ?? fm.title,
         description: fm.description,
         images: [image],
       },

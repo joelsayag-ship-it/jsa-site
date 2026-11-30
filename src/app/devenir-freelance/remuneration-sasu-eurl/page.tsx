@@ -138,7 +138,9 @@ export default function Page() {
         À dépense égale, l&apos;EURL laisse nettement plus de revenu net, car les cotisations des indépendants sont plus
         faibles. La SASU coûte plus cher mais apporte une protection sociale plus proche de celle d&apos;un salarié
         (prévoyance, retraite complémentaire plus élevée). Pour tester vos propres chiffres :{" "}
-        <A href="/ressources/simulateur-sasu-eurl">simulateur SASU ou EURL</A>.
+        <A href="/ressources/simulateur-sasu-eurl">simulateur SASU ou EURL</A>. Et si vous êtes en SASU, le{" "}
+        <A href="/ressources/simulateur-salaire-dividendes-sasu">simulateur salaire ou dividendes</A>{" "}vous montre ce
+        que change une rémunération plus basse complétée par des dividendes.
       </P>
 
       <H2 id="sasu">Le salaire du président de SASU</H2>

@@ -60,6 +60,19 @@ const TOOLS = [
       "Votre revenu net avant et après impôt en micro-entreprise, EURL et SASU, ou le TJM à facturer pour un net visé.",
     badge: "Nouveau",
   },
+  {
+    href: "/ressources/simulateur-salaire-dividendes-sasu",
+    icon: (
+      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+      </svg>
+    ),
+    title: "Simulateur salaire ou dividendes SASU 2026",
+    description:
+      "Répartissez le bénéfice de votre SASU entre salaire et dividendes : IS, flat tax de 31,4 %, cotisations et net qui vous reste.",
+    badge: "Nouveau",
+  },
 ];
 
 export default function PageRessources() {

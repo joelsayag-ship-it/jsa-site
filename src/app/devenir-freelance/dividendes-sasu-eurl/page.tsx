@@ -234,6 +234,11 @@ export default function Page() {
       ) : (
         <P>Les exemples chiffrés sont momentanément indisponibles.</P>
       )}
+      <P>
+        Pour tester votre propre bénéfice et la part de salaire envisagée, utilisez notre{" "}
+        <A href="/ressources/simulateur-salaire-dividendes-sasu">simulateur salaire ou dividendes en SASU</A>, qui
+        reprend exactement ces calculs.
+      </P>
       <H3>Ce qu&apos;il faut en retenir</H3>
       <Ul>
         <li>

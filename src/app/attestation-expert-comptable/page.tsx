@@ -2,19 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Footer from "../components/Footer";
+import { AVIS_CLIENTS, LIEN_AVIS_GOOGLE } from "../components/avis-clients";
 import AttestationForm from "./AttestationForm";
 import { ATTESTATIONS, DELAI, EXPRESS, EXPRESS_CONDITIONS, PRIX_APPEL, prix } from "./attestations-data";
 import { Badge, BASE_PATH, CheckItem, CtaButton, Etapes, Faq, JsonLd, LiensGrid, SITE_URL } from "./ui";
 
 const PAGE_URL = `${SITE_URL}${BASE_PATH}`;
 
+/** Avis Google réels du cabinet affichés sur la page (repris de avis-clients.ts). */
+const AVIS_PAGE = ["Mickael F.", "Remi B.", "Charlotte M."]
+  .map((nom) => AVIS_CLIENTS.find((a) => a.name === nom))
+  .filter((a): a is (typeof AVIS_CLIENTS)[number] => Boolean(a));
+
 export const metadata: Metadata = {
-  title: "Obtenez votre attestation d'expert-comptable dès 200 € HT",
+  title: "Attestation d'expert-comptable dès 200 € HT, en 24-48 h",
   description:
     "Attestation comptable signée par un expert-comptable inscrit à l'Ordre : location, prêt immobilier, France Travail. Dès 200 € HT, en 24-48 h ou le jour même.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Obtenez votre attestation d'expert-comptable dès 200 € HT",
+    title: "Attestation d'expert-comptable dès 200 € HT, en 24-48 h",
     description: "Attestation comptable signée par un expert-comptable inscrit à l'Ordre : location, prêt immobilier, France Travail. Dès 200 € HT, en 24-48 h ou le jour même.",
     url: PAGE_URL,
     type: "website",
@@ -499,6 +505,43 @@ export default function AttestationExpertComptablePage() {
                   <p className="text-gray-600 text-sm leading-relaxed">{c.d}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── AVIS GOOGLE ──────────────────────────────────── */}
+        <section className="bg-white py-16 md:py-20 px-4 md:px-8">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center flex flex-col items-center mb-10">
+              <Badge>Avis Google</Badge>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight mt-4">
+                Ce que disent les clients du cabinet
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-3 gap-5 mb-8">
+              {AVIS_PAGE.map((a) => (
+                <figure key={a.name} className="bg-[#F1F8EA] rounded-2xl p-6 flex flex-col gap-3">
+                  <div className="flex gap-0.5" aria-label="5 étoiles sur 5">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <svg key={n} className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <blockquote className="text-gray-700 text-sm leading-relaxed flex-1">{a.text}</blockquote>
+                  <figcaption className="text-sm font-bold text-gray-900">{a.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="text-center">
+              <a
+                href={LIEN_AVIS_GOOGLE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-turquoise-500 hover:underline font-semibold text-sm"
+              >
+                Voir tous nos avis Google →
+              </a>
             </div>
           </div>
         </section>

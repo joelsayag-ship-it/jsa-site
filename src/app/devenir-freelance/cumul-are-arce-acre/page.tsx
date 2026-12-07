@@ -289,6 +289,10 @@ export default function Page() {
           gagné réduit l&apos;allocation du mois ; avec l&apos;ARCE, vos revenus ne changent rien au capital.
         </p>
       </Encart>
+      <P>
+        Pour voir ce que donnent les deux options avec vos droits et vos revenus prévus, mois par mois, essayez notre{" "}
+        <A href="/ressources/simulateur-are-arce">simulateur ARE ou ARCE</A>.
+      </P>
 
       <H2 id="salarie">Garder un emploi salarié en parallèle</H2>
       <P>

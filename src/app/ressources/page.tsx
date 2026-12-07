@@ -73,6 +73,18 @@ const TOOLS = [
       "Répartissez le bénéfice de votre SASU entre salaire et dividendes : IS, flat tax de 31,4 %, cotisations et net qui vous reste.",
     badge: "Nouveau",
   },
+  {
+    href: "/ressources/simulateur-are-arce",
+    icon: (
+      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+      </svg>
+    ),
+    title: "Simulateur ARE ou ARCE 2026",
+    description:
+      "Garder son chômage ou le prendre en capital : ARCE, cumul de l'ARE avec vos revenus et plafond de 60 %, comparés sur 24 mois.",
+    badge: "Nouveau",
+  },
 ];
 
 export default function PageRessources() {

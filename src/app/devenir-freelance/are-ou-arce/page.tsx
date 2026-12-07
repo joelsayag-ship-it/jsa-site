@@ -316,6 +316,10 @@ export default function Page() {
           sur 12 à 24 mois avec vos revenus prévisionnels.
         </p>
       </Encart>
+      <P>
+        Pour refaire ce calcul avec votre allocation, vos jours restants et vos revenus prévus, utilisez notre{" "}
+        <A href="/ressources/simulateur-are-arce">simulateur ARE ou ARCE</A>, qui reprend les formules de ce chapitre.
+      </P>
 
       <H2 id="rappels-are">Rappels sur l&apos;ARE en 2026</H2>
       <Ul>

@@ -42,7 +42,7 @@ export default function RepriseDossierPage() {
             },
             {
               titre: "Vous avez tenu votre comptabilité seul",
-              texte: "Logiciel en ligne ou tableur : nous partons de vos écritures, les vérifions (banque, TVA, immobilisations) et établissons le bilan et la liasse fiscale.",
+              texte: "Tableur, logiciel ou simple dossier de justificatifs : nous reprenons la comptabilité de l'exercice dans Tiime, à partir de vos relevés bancaires et de vos pièces, puis établissons le bilan et la liasse fiscale.",
             },
             {
               titre: "Votre activité évolue",
@@ -120,8 +120,8 @@ export default function RepriseDossierPage() {
           a: "Les derniers comptes annuels et liasses fiscales, le fichier des écritures comptables (FEC), la balance et le grand livre de l'exercice en cours, les statuts et procès-verbaux, les déclarations de TVA et les accès à vos espaces en ligne (impots.gouv, Urssaf). Nous vous envoyons la liste adaptée à votre dossier.",
         },
         {
-          q: "J'ai tenu ma comptabilité seul sur un logiciel : comment ça se passe ?",
-          a: "Nous partons de vos écritures existantes. Comme aucun expert-comptable ne suivait le dossier, il n'y a pas de confrère à informer. Nous vérifions la banque, la TVA et les immobilisations avant d'établir le bilan : il faut prévoir un peu plus de temps la première année.",
+          q: "J'ai tenu ma comptabilité seul : comment ça se passe ?",
+          a: "Nous ne repartons pas de vos écritures : la comptabilité de l'exercice est reprise dans Tiime, à partir de vos relevés bancaires et de vos justificatifs. Comme aucun expert-comptable ne suivait le dossier, il n'y a pas de confrère à informer. Ce travail de reprise est chiffré à part dans le devis.",
         },
         {
           q: "Combien coûte une reprise de dossier ?",

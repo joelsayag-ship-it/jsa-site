@@ -132,6 +132,7 @@ export const ATTESTATIONS: Attestation[] = [
       { label: "Prêt immobilier en freelance : le dossier banque", href: "/blog/pret-immobilier-freelance-dossier-banque" },
       { label: "Micro-entrepreneur : justifier ses revenus", href: "/blog/auto-entrepreneur-justifier-revenus-attestation" },
       { label: "Optimiser sa rémunération en SASU", href: "/blog/optimiser-remuneration-sasu-salaire-dividendes" },
+      { label: "Action Logement : justifier ses revenus d'indépendant", href: "/blog/action-logement-independant-justifier-revenus" },
     ],
   },
   {
@@ -421,10 +422,15 @@ export const ATTESTATIONS: Attestation[] = [
         q: "Je suis en micro-entreprise, ai-je besoin d'une attestation ?",
         a: "En micro-entreprise, ce sont vos déclarations de chiffre d'affaires qui comptent, et France Travail les demande en général directement. L'attestation sert surtout aux dirigeants de société.",
       },
+      {
+        q: "Établissez-vous l'attestation de non-viabilité pour l'ATI ?",
+        a: "Oui. Si vous cessez une activité qui n'est plus viable, l'allocation des travailleurs indépendants (ATI) suppose une attestation d'un tiers de confiance, comme un expert-comptable, montrant une baisse d'au moins 30 % de vos revenus. Nous vérifions d'abord avec vous que les conditions sont remplies. Notre guide détaille les conditions et les pièces à fournir.",
+      },
     ],
     liens: [
       { label: "ARE, ARCE, ACRE : le guide", href: "/devenir-freelance/are-ou-arce" },
       { label: "Passer de salarié à freelance", href: "/devenir-freelance" },
+      { label: "Attestation de non-viabilité pour l'ATI", href: "/blog/attestation-non-viabilite-ati-expert-comptable" },
     ],
   },
   {
@@ -484,6 +490,7 @@ export const ATTESTATIONS: Attestation[] = [
     ],
     liens: [
       { label: "Comment créer sa société en 2026", href: "/blog/comment-creer-sa-societe-2026" },
+      { label: "État récapitulatif des dépenses Bpifrance : le guide", href: "/blog/etat-recapitulatif-depenses-bpifrance-expert-comptable" },
     ],
   },
 ];

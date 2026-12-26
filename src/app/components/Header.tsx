@@ -30,24 +30,9 @@ const NAV_ITEMS = [
         desc: "SASU ou EURL : du choix du statut au Kbis",
       },
       {
-        label: "Reprise de dossier",
-        href: "/reprise-dossier-comptable",
-        desc: "Changement d'expert-comptable ou bilan à établir",
-      },
-      {
         label: "Formules et tarifs",
         href: "/#tarifs",
         desc: "Création d'entreprise, Offre Freelance, à la carte",
-      },
-      {
-        label: "Expert-comptable à Charenton-le-Pont",
-        href: "/expert-comptable-freelance-charenton-le-pont",
-        desc: "Freelances et indépendants de Charenton-le-Pont (94220)",
-      },
-      {
-        label: "Expert-comptable Paris 12",
-        href: "/expert-comptable-freelance-paris-12",
-        desc: "Bercy, Nation, Gare de Lyon, Daumesnil : le cabinet aux portes du 12e",
       },
     ] as const,
   },

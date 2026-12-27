@@ -10,7 +10,7 @@ import { Badge, BASE_PATH, CheckItem, CtaButton, Etapes, Faq, JsonLd, LiensGrid,
 const PAGE_URL = `${SITE_URL}${BASE_PATH}`;
 
 /** Avis Google réels du cabinet affichés sur la page (repris de avis-clients.ts). */
-const AVIS_PAGE = avisParNoms(["Yannick", "Manon", "Hugo"]);
+const AVIS_PAGE = avisParNoms(["Yannick H.", "Manon B.", "Hugo P."]);
 
 export const metadata: Metadata = {
   title: "Attestation d'expert-comptable dès 200 € HT, en 24-48 h",

@@ -33,12 +33,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Avis Google affichés avant le formulaire, choisis selon la page. */
 const AVIS_PAR_PAGE: Record<string, string[]> = {
-  revenus: ["Yannick", "Hugo", "Elsa"],
-  "chiffre-affaires": ["Fabrice", "Gaëlle", "Yannick"],
-  "business-plan-previsionnel": ["Manon", "Amine", "Gaëlle"],
-  "fonds-propres": ["Amine", "Gaëlle", "Hugo"],
-  "france-travail": ["Yannick", "Elsa", "Fabrice"],
-  bpi: ["Gaëlle", "Amine", "Fabrice"],
+  revenus: ["Yannick H.", "Hugo P.", "Elsa L."],
+  "chiffre-affaires": ["Fabrice D.", "Gaëlle C.", "Yannick H."],
+  "business-plan-previsionnel": ["Manon B.", "Amine A.", "Gaëlle C."],
+  "fonds-propres": ["Amine A.", "Gaëlle C.", "Hugo P."],
+  "france-travail": ["Yannick H.", "Elsa L.", "Fabrice D."],
+  bpi: ["Gaëlle C.", "Amine A.", "Fabrice D."],
 };
 
 const faqCommune = (a: Attestation) =>
@@ -206,7 +206,7 @@ export default async function AttestationTypePage({ params }: Props) {
 
         <Faq faqs={faqs} titre={`${a.label} : vos questions`} />
 
-        <AvisAttestations avis={avisParNoms(AVIS_PAR_PAGE[a.slug] ?? ["Yannick", "Hugo", "Manon"])} />
+        <AvisAttestations avis={avisParNoms(AVIS_PAR_PAGE[a.slug] ?? ["Yannick H.", "Hugo P.", "Manon B."])} />
 
         <AttestationForm
           defaultType={a.label}

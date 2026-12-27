@@ -20,13 +20,13 @@ export const LIEN_AVIS_GOOGLE = "https://g.page/r/CTc5TfiZ6UlwEBM/review";
  * (repris tels quels de la fiche Google, relevés le 27/12/2026).
  */
 export const AVIS_ATTESTATIONS = [
-  { name: "Yannick", text: "Super réactif et à l'écoute. Mon besoin a été bien compris et l'attestation réalisée très rapidement, conforme à ce qui était demandé. Je recommande." },
-  { name: "Hugo", text: "Très bonne expérience avec Joël. Il a été réactif, professionnel et à l'écoute de mes besoins. Le travail a été réalisé rapidement et avec beaucoup de sérieux. Je recommande !" },
-  { name: "Manon", text: "Un grand merci à Monsieur Sayag pour son accompagnement. Un expert-comptable à l'écoute, très réactif et de très bon conseil. Mon prévisionnel financier m'a été transmis en moins de 48 heures. Je recommande vivement ses services !" },
-  { name: "Gaëlle", text: "Un très bon contact, à l'écoute de mon besoin et demande des documents pour commencer à traiter le dossier pour faire un devis précis, une grande rapidité dans l'échange ainsi que pour me fournir le document nécessaire. Je recommande" },
-  { name: "Elsa", text: "Réactif, efficace, consciencieux, professionnel et humain une perle rare ! merci encore ! Je recommande" },
-  { name: "Amine", text: "Très satisfait de la prestation ! Tout s'est déroulé comme convenu, avec sérieux et professionnalisme. Merci pour votre travail et bonne continuation. Je recommande sans hésitation !" },
-  { name: "Fabrice", text: "Professionnel et efficace. Excellent expert-comptable." },
+  { name: "Yannick H.", text: "Super réactif et à l'écoute. Mon besoin a été bien compris et l'attestation réalisée très rapidement, conforme à ce qui était demandé. Je recommande." },
+  { name: "Hugo P.", text: "Très bonne expérience avec Joël. Il a été réactif, professionnel et à l'écoute de mes besoins. Le travail a été réalisé rapidement et avec beaucoup de sérieux. Je recommande !" },
+  { name: "Manon B.", text: "Un grand merci à Monsieur Sayag pour son accompagnement. Un expert-comptable à l'écoute, très réactif et de très bon conseil. Mon prévisionnel financier m'a été transmis en moins de 48 heures. Je recommande vivement ses services !" },
+  { name: "Gaëlle C.", text: "Un très bon contact, à l'écoute de mon besoin et demande des documents pour commencer à traiter le dossier pour faire un devis précis, une grande rapidité dans l'échange ainsi que pour me fournir le document nécessaire. Je recommande" },
+  { name: "Elsa L.", text: "Réactif, efficace, consciencieux, professionnel et humain une perle rare ! merci encore ! Je recommande" },
+  { name: "Amine A.", text: "Très satisfait de la prestation ! Tout s'est déroulé comme convenu, avec sérieux et professionnalisme. Merci pour votre travail et bonne continuation. Je recommande sans hésitation !" },
+  { name: "Fabrice D.", text: "Professionnel et efficace. Excellent expert-comptable." },
 ] as const;
 
 export type AvisClient = { name: string; text: string };

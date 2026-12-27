@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Footer from "../components/Footer";
-import { AVIS_CLIENTS, LIEN_AVIS_GOOGLE } from "../components/avis-clients";
+import { LIEN_AVIS_GOOGLE, avisParNoms } from "../components/avis-clients";
 import AttestationForm from "./AttestationForm";
 import { ATTESTATIONS, DELAI, EXPRESS, EXPRESS_CONDITIONS, PRIX_APPEL, prix } from "./attestations-data";
 import { Badge, BASE_PATH, CheckItem, CtaButton, Etapes, Faq, JsonLd, LiensGrid, SITE_URL } from "./ui";
@@ -10,9 +10,7 @@ import { Badge, BASE_PATH, CheckItem, CtaButton, Etapes, Faq, JsonLd, LiensGrid,
 const PAGE_URL = `${SITE_URL}${BASE_PATH}`;
 
 /** Avis Google réels du cabinet affichés sur la page (repris de avis-clients.ts). */
-const AVIS_PAGE = ["Mickael F.", "Remi B.", "Charlotte M."]
-  .map((nom) => AVIS_CLIENTS.find((a) => a.name === nom))
-  .filter((a): a is (typeof AVIS_CLIENTS)[number] => Boolean(a));
+const AVIS_PAGE = avisParNoms(["Yannick H.", "Manon B.", "Hugo P."]);
 
 export const metadata: Metadata = {
   title: "Attestation d'expert-comptable dès 200 € HT, en 24-48 h",
@@ -515,7 +513,7 @@ export default function AttestationExpertComptablePage() {
             <div className="text-center flex flex-col items-center mb-10">
               <Badge>Avis Google</Badge>
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight mt-4">
-                Ce que disent les clients du cabinet
+                Ce que disent nos clients attestations et prévisionnels
               </h2>
             </div>
             <div className="grid md:grid-cols-3 gap-5 mb-8">

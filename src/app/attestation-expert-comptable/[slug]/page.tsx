@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "../../components/Footer";
 import AttestationForm from "../AttestationForm";
+import AvisAttestations from "../AvisAttestations";
+import { avisParNoms } from "../../components/avis-clients";
 import { ATTESTATIONS, DELAI, EXPRESS, getAttestation, prix, type Attestation } from "../attestations-data";
 import { Badge, BASE_PATH, CheckItem, CtaButton, Etapes, Faq, JsonLd, LiensGrid, SITE_URL } from "../ui";
 
@@ -28,6 +30,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: { card: "summary_large_image" },
   };
 }
+
+/** Avis Google affichés avant le formulaire, choisis selon la page. */
+const AVIS_PAR_PAGE: Record<string, string[]> = {
+  revenus: ["Yannick H.", "Hugo P.", "Elsa L."],
+  "chiffre-affaires": ["Fabrice D.", "Gaëlle C.", "Yannick H."],
+  "business-plan-previsionnel": ["Manon B.", "Amine A.", "Gaëlle C."],
+  "fonds-propres": ["Amine A.", "Gaëlle C.", "Hugo P."],
+  "france-travail": ["Yannick H.", "Elsa L.", "Fabrice D."],
+  bpi: ["Gaëlle C.", "Amine A.", "Fabrice D."],
+};
 
 const faqCommune = (a: Attestation) =>
   a.mission
@@ -193,6 +205,8 @@ export default async function AttestationTypePage({ params }: Props) {
         </section>
 
         <Faq faqs={faqs} titre={`${a.label} : vos questions`} />
+
+        <AvisAttestations avis={avisParNoms(AVIS_PAR_PAGE[a.slug] ?? ["Yannick H.", "Hugo P.", "Manon B."])} />
 
         <AttestationForm
           defaultType={a.label}

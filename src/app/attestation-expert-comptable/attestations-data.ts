@@ -8,11 +8,32 @@ export const PRIX_APPEL = "200 € HT";
 
 /** Formate un prix plancher : prix(200) => "200 € HT" */
 export const prix = (n: number) => `${n} € HT`;
+/** Même prix TVA comprise (20 %) : prixTtc(200) => "240 € TTC" */
+export const prixTtc = (n: number) => `${Math.round(n * 1.2)} € TTC`;
+/** Prix HT avec le TTC entre parenthèses : prixHtTtc(200) => "200 € HT (240 € TTC)" */
+export const prixHtTtc = (n: number) => `${prix(n)} (${prixTtc(n)})`;
+/** Prix d'appel d'une attestation simple, HT et TTC (pages attestation uniquement ; l'accueil garde PRIX_APPEL) */
+export const PRIX_APPEL_HT_TTC = prixHtTtc(200);
 export const DELAI = "24 à 48 h ouvrées";
 /** Service express : attestation le jour même */
 export const EXPRESS = "dans la journée";
 export const EXPRESS_CONDITIONS =
   "pour une demande et des pièces complètes reçues avant 12 h, un jour ouvré, avec un supplément annoncé avant toute intervention";
+
+export type SectionComplementaire = {
+  /** Identifiant d'ancre (#...) */
+  id: string;
+  titre: string;
+  intro: string;
+  /** Cas ou situations, affichés en cartes */
+  cas?: { titre: string; texte: string }[];
+  /** Tableau comparatif : première colonne = critère */
+  tableau?: { legende: string; colonnes: string[]; lignes: string[][] };
+  /** Phrase de conclusion ou de prudence */
+  note?: string;
+  /** Lien interne en fin de section */
+  lien?: { avant: string; label: string; href: string; apres?: string };
+};
 
 export type Attestation = {
   slug: string;
@@ -34,6 +55,8 @@ export type Attestation = {
   pieces: string[];
   exemple: { titre: string; texte: string };
   faqs: { q: string; a: string }[];
+  /** Sections complémentaires affichées après « Ce que contient l'attestation / pièces » */
+  sections?: SectionComplementaire[];
   /** Liens internes vers les contenus existants du site */
   liens?: { label: string; href: string }[];
   /** Délai propre à la page (par défaut DELAI) */
@@ -57,12 +80,12 @@ export const ATTESTATIONS: Attestation[] = [
     label: "Attestation de revenus",
     prixMin: 200,
     populaire: true,
-    title: "Attestation de revenus expert-comptable pour location ou prêt",
+    title: "Attestation de revenus expert-comptable en ligne, dès 200 € HT",
     description:
-      "Louer un logement ou obtenir un prêt immobilier sans fiche de paie : attestation de revenus signée par un expert-comptable inscrit à l'Ordre. Dès 200 € HT, sous 24 à 48 h.",
-    h1: "Attestation de revenus d'expert-comptable pour louer ou acheter un logement",
+      "Indépendant, micro-entrepreneur, freelance ou dirigeant : attestation de revenus signée par un expert-comptable, pour une location, un prêt ou un dossier administratif. Dès 200 € HT.",
+    h1: "Attestation de revenus par un expert-comptable en ligne",
     intro:
-      "Vous louez un appartement ou vous achetez votre résidence principale, mais vos revenus ne tiennent pas sur une fiche de paie : dirigeant de SASU ou d'EURL, micro-entrepreneur, profession libérale récemment installée (médecin, kiné, psychologue…). L'agence immobilière ou la banque vous demande alors une attestation de revenus signée par un expert-comptable. Nous l'établissons à partir de vos pièces, en ligne, sous 24 à 48 h ouvrées, y compris pour un premier exercice pas encore clos quand les pièces le permettent.",
+      "Vos revenus ne tiennent pas sur une fiche de paie : dirigeant de SASU ou d'EURL, micro-entrepreneur, freelance, profession libérale récemment installée (médecin, kiné, psychologue…). Pour louer un logement, obtenir un crédit immobilier, compléter un dossier en préfecture, financer une voiture en location longue durée, justifier vos revenus auprès d'un organisme ou dans une procédure de divorce ou de pension alimentaire, on vous demande une attestation de revenus signée par un expert-comptable. Nous l'établissons en ligne, à partir de vos pièces, sous 24 à 48 h ouvrées après réception du dossier complet, y compris pour un premier exercice pas encore clos quand les pièces le permettent.",
     resume: "Location d'un logement, prêt immobilier, dossier administratif.",
     destinataires: [
       {
@@ -74,6 +97,21 @@ export const ATTESTATIONS: Attestation[] = [
         titre: "Acheter avec un prêt immobilier",
         texte:
           "La banque ou le courtier veut connaître vos revenus réels, souvent sur les deux ou trois dernières années : rémunération de dirigeant, dividendes, bénéfice. L'attestation les présente année par année, dans un format simple à lire pour l'analyste crédit.",
+      },
+      {
+        titre: "Dossier en préfecture",
+        texte:
+          "Renouvellement d'un titre de séjour ou changement de statut : la préfecture peut demander de justifier de ressources suffisantes. L'attestation présente vos revenus d'activité à partir de vos déclarations et de vos pièces ; la préfecture reste seule juge des documents qu'elle retient.",
+      },
+      {
+        titre: "Location longue durée ou crédit auto",
+        texte:
+          "Pour une LLD, une LOA ou un crédit automobile, l'organisme de financement vérifie vos revenus avant d'accepter le contrat. Sans fiche de paie, l'attestation lui donne un montant lisible et vérifié.",
+      },
+      {
+        titre: "Divorce, pension alimentaire, JAF",
+        texte:
+          "Dans une procédure de divorce ou de fixation d'une pension alimentaire devant le juge aux affaires familiales, chacun justifie de ses ressources. Pour un dirigeant ou un indépendant, l'attestation complète les avis d'imposition en présentant les revenus réellement perçus.",
       },
       {
         titre: "Administration, organisme, consulat",
@@ -95,6 +133,43 @@ export const ATTESTATIONS: Attestation[] = [
       "Sans bilan clos : vos déclarations URSSAF et les relevés bancaires professionnels de l'année en cours.",
       "Si vous étiez remplaçant en libéral : les justificatifs de rétrocessions d'honoraires.",
       "Le modèle ou formulaire demandé par la banque ou l'agence, s'il existe.",
+    ],
+    sections: [
+      {
+        id: "sans-bilan",
+        titre: "Peut-on obtenir une attestation de revenus sans bilan comptable ?",
+        intro:
+          "Souvent, oui, mais pas dans tous les cas : l'expert-comptable n'atteste que ce que les pièces permettent de vérifier. Sans bilan clos, l'attestation s'appuie sur d'autres justificatifs et précise la période couverte et les documents examinés.",
+        cas: [
+          {
+            titre: "Micro-entrepreneur",
+            texte:
+              "Il n'y a pas de bilan en micro-entreprise. L'attestation s'appuie sur vos déclarations de chiffre d'affaires à l'URSSAF, votre livre des recettes et vos relevés bancaires, et présente vos revenus selon les règles de votre régime.",
+          },
+          {
+            titre: "Profession libérale",
+            texte:
+              "En BNC, les recettes et les dépenses de la période peuvent être reprises à partir de votre livre-journal et de vos relevés bancaires ; pour un ancien remplaçant, à partir des justificatifs de rétrocession d'honoraires.",
+          },
+          {
+            titre: "Entreprise récemment créée",
+            texte:
+              "Quelques mois d'activité peuvent suffire si les encaissements et les rémunérations sont justifiés. L'attestation porte alors sur la période réellement écoulée, sans extrapolation sur l'année.",
+          },
+          {
+            titre: "Premier exercice non clôturé",
+            texte:
+              "En SASU ou en EURL, ce sont les rémunérations effectivement versées (bulletins de paie, décisions de rémunération, virements) qui peuvent être attestées. Des dividendes ne peuvent en principe pas l'être avant l'approbation des premiers comptes.",
+          },
+          {
+            titre: "Sans expert-comptable habituel",
+            texte:
+              "Vous tenez votre comptabilité vous-même ou avec un logiciel ? Nous intervenons ponctuellement, à partir de vos exports comptables, déclarations et relevés. Si les pièces ne suffisent pas à établir un montant, nous vous le disons et cherchons avec vous ce qui peut être attesté.",
+          },
+        ],
+        note:
+          "Dans tous les cas, l'attestation n'est signée qu'après examen des pièces. Le destinataire (banque, bailleur, administration) reste libre de l'accepter ou de demander d'autres justificatifs.",
+      },
     ],
     exemple: {
       titre: "Exemple : consultant en SASU qui achète sa résidence principale",
@@ -126,6 +201,18 @@ export const ATTESTATIONS: Attestation[] = [
         q: "Pouvez-vous remplir le formulaire fourni par ma banque ?",
         a: "Oui, s'il ne contient que des informations que nous pouvons vérifier. Joignez-le à votre demande : nous le complétons et le signons, ou nous établissons une attestation sur papier libre qui reprend les mêmes éléments.",
       },
+      {
+        q: "Quelle différence entre une attestation de revenus et une attestation de chiffre d'affaires ?",
+        a: "Le chiffre d'affaires est ce que votre activité facture ou encaisse, avant charges. Vos revenus sont ce qui vous revient personnellement : le bénéfice en entreprise individuelle, la rémunération et les dividendes en société, ou le chiffre d'affaires après abattement en micro-entreprise. Un bailleur ou une banque qui évalue votre capacité à payer un loyer ou un crédit attend en général vos revenus ; un acheteur public ou un assureur demande plutôt le chiffre d'affaires.",
+      },
+      {
+        q: "Peut-on obtenir une attestation de revenus en cours d'année ?",
+        a: "Oui, si les revenus de la période sont justifiés : rémunérations versées, encaissements déclarés à l'URSSAF, comptabilité à jour. L'attestation porte sur la période écoulée, par exemple du 1er janvier au 30 novembre, et ne présente pas de revenus futurs.",
+      },
+      {
+        q: "Comment justifier ses revenus lorsqu'on est indépendant ?",
+        a: "Les justificatifs habituels sont l'avis d'imposition, les comptes annuels et, en micro-entreprise, les déclarations de chiffre d'affaires à l'URSSAF. Quand ces documents ne reflètent pas votre situation actuelle (activité récente, revenus en hausse, revenus versés par votre société), une attestation d'expert-comptable présente vos revenus sur la période demandée, à partir de vos pièces.",
+      },
     ],
     liens: [
       { label: "Louer un appartement en freelance", href: "/blog/louer-appartement-freelance-dossier-location" },
@@ -142,10 +229,10 @@ export const ATTESTATIONS: Attestation[] = [
     populaire: true,
     title: "Attestation de chiffre d'affaires expert-comptable dès 200 € HT",
     description:
-      "Appel d'offres, référencement fournisseur, banque, assureur : votre chiffre d'affaires attesté par un expert-comptable inscrit à l'Ordre, sous 24 à 48 h.",
+      "Société, indépendant ou micro-entrepreneur : votre chiffre d'affaires attesté par un expert-comptable inscrit à l'Ordre, pour un appel d'offres, une banque ou un organisme. Sous 24 à 48 h.",
     h1: "Attestation de chiffre d'affaires par un expert-comptable",
     intro:
-      "Un acheteur public, un grand compte qui vous référence comme fournisseur, votre assureur ou votre banque vous demande de justifier votre chiffre d'affaires, souvent sous la forme d'une attestation de chiffre d'affaires comptable. L'attestation de l'expert-comptable confirme le montant réalisé sur un exercice ou une période donnée, à partir de votre comptabilité et de vos pièces.",
+      "Un acheteur public, un grand compte qui vous référence comme fournisseur, votre assureur ou votre banque vous demande de justifier votre chiffre d'affaires, souvent sous la forme d'une attestation de chiffre d'affaires comptable. L'attestation de l'expert-comptable confirme le montant réalisé sur un exercice ou une période donnée, à partir de votre comptabilité et de vos pièces. Micro-entrepreneur ou indépendant, vous pouvez aussi en avoir besoin pour une préfecture, un bailleur ou un organisme, y compris pour une période en cours d'année.",
     resume: "Banque, appel d'offres, assureur, bailleur commercial.",
     destinataires: [
       {
@@ -175,6 +262,59 @@ export const ATTESTATIONS: Attestation[] = [
       "Les déclarations de TVA correspondantes.",
       "Les comptes annuels si l'exercice est clos.",
       "Le modèle d'attestation imposé par le destinataire, s'il existe.",
+    ],
+    sections: [
+      {
+        id: "auto-entrepreneur",
+        titre: "Attestation de chiffre d'affaires pour un auto-entrepreneur",
+        intro:
+          "En micro-entreprise, le chiffre d'affaires est celui que vous encaissez et déclarez à l'URSSAF. Une attestation d'expert-comptable est utile quand le destinataire veut un document signé, une période précise ou un détail que vos déclarations ne donnent pas.",
+        cas: [
+          {
+            titre: "Dossier en préfecture",
+            texte:
+              "Titre de séjour ou changement de statut : on vous demande souvent le chiffre d'affaires d'une période donnée, parfois trimestre par trimestre.",
+          },
+          {
+            titre: "Logement ou local",
+            texte:
+              "Un bailleur ou une agence veut vérifier votre activité avant de signer un bail, surtout quand vous êtes installé depuis peu.",
+          },
+          {
+            titre: "Banque, organisme, client",
+            texte:
+              "Prêt, aide, subvention ou référencement chez un client : le chiffre d'affaires encaissé sur les derniers mois est attesté sur la période demandée.",
+          },
+        ],
+        note:
+          "Pièces généralement demandées : vos déclarations de chiffre d'affaires à l'URSSAF (mensuelles ou trimestrielles), votre livre des recettes, vos relevés bancaires et, si besoin, vos factures. L'attestation n'est signée qu'après rapprochement de ces pièces.",
+        lien: {
+          avant: "Votre bailleur ou votre banque veut connaître ce qui vous reste après charges plutôt que votre chiffre d'affaires ? Il vous faut alors une ",
+          label: "attestation de revenus",
+          href: "/attestation-expert-comptable/revenus",
+          apres: ".",
+        },
+      },
+      {
+        id: "urssaf-ou-expert-comptable",
+        titre: "Attestation URSSAF ou attestation d'expert-comptable : quelle différence ?",
+        intro:
+          "En micro-entreprise, l'URSSAF met gratuitement à votre disposition, dans votre espace autoentrepreneur.urssaf.fr, une attestation de chiffre d'affaires pour l'année en cours et une attestation fiscale pour l'année précédente. Elles reprennent les montants que vous avez déclarés. Elles suffisent souvent : vérifiez ce que demande le destinataire avant de commander une attestation payante.",
+        tableau: {
+          legende: "Comparaison entre l'attestation URSSAF et l'attestation d'expert-comptable",
+          colonnes: ["", "Attestation URSSAF", "Attestation d'expert-comptable"],
+          lignes: [
+            ["Émetteur", "L'URSSAF, à partir de vos déclarations", "Un expert-comptable inscrit à l'Ordre, qui engage sa responsabilité"],
+            ["Informations", "Le chiffre d'affaires déclaré, par catégorie d'activité", "Le chiffre d'affaires et, si besoin, un détail par mois, par client ou par activité, ou le formulaire du destinataire"],
+            ["Périodes", "L'année en cours, ou l'année précédente (attestation fiscale)", "La période demandée : 3 ou 6 derniers mois, trimestres, exercice, plusieurs années"],
+            ["Justificatifs examinés", "Aucun : elle reprend les montants déclarés", "Déclarations, livre des recettes, relevés bancaires, factures"],
+            ["Coût", "Gratuite", "À partir de 200 € HT (240 € TTC), prix confirmé avant intervention"],
+            ["Usages", "Quand le destinataire accepte un justificatif de l'URSSAF", "Quand il exige la signature d'un expert-comptable, une période précise ou son propre formulaire"],
+          ],
+        },
+        note:
+          "En société, il n'existe pas d'équivalent URSSAF : le chiffre d'affaires est attesté à partir de la comptabilité et des déclarations de TVA.",
+      },
     ],
     exemple: {
       titre: "Exemple : agence qui répond à un marché public",
@@ -210,11 +350,29 @@ export const ATTESTATIONS: Attestation[] = [
         q: "Un grand compte ou une ESN me demande des documents pour me référencer, lesquels ?",
         a: "Le plus souvent : un extrait Kbis, l'attestation de vigilance URSSAF (gratuite, à télécharger sur votre espace URSSAF), une attestation d'assurance responsabilité civile professionnelle et, selon le client, votre chiffre d'affaires des derniers exercices. Seul ce dernier point demande une attestation d'expert-comptable.",
       },
+      {
+        q: "Peut-on obtenir une attestation sur les trois ou six derniers mois ?",
+        a: "Oui. L'attestation peut porter sur la période que demande le destinataire (les trois ou six derniers mois, un trimestre, l'année en cours), si les encaissements ou la comptabilité de cette période sont justifiés. Elle indique précisément les dates couvertes.",
+      },
+      {
+        q: "Peut-on obtenir une attestation de chiffre d'affaires sans bilan ?",
+        a: "Le plus souvent, oui. En micro-entreprise, il n'y a pas de bilan : l'attestation s'appuie sur vos déclarations URSSAF, votre livre des recettes et vos relevés bancaires. En société, pour une période non clôturée, elle s'appuie sur la comptabilité tenue et les déclarations de TVA. Si les pièces ne permettent pas d'établir le montant, nous vous le disons.",
+      },
+      {
+        q: "Peut-on faire attester son chiffre d'affaires sans expert-comptable habituel ?",
+        a: "Oui. L'attestation peut faire l'objet d'une mission ponctuelle, encadrée par une lettre de mission, même si vous tenez votre comptabilité vous-même ou si elle est suivie par un autre cabinet.",
+      },
+      {
+        q: "Quelle différence entre chiffre d'affaires et revenus ?",
+        a: "Le chiffre d'affaires est le total de ce que votre activité facture ou encaisse, avant toute charge. Vos revenus sont ce qui vous revient personnellement après les charges : bénéfice, rémunération ou dividendes, ou chiffre d'affaires après abattement en micro-entreprise. Pour évaluer votre capacité à payer un loyer ou un crédit, un bailleur ou une banque demande en général une attestation de revenus.",
+      },
     ],
     liens: [
       { label: "Expert-comptable consultant IT et développeur", href: "/blog/expert-comptable-consultant-it-developpeur-freelance" },
       { label: "TVA du freelance : franchise ou réel", href: "/blog/tva-freelance-franchise-reel-obligations-2026" },
       { label: "Micro-entreprise : quand passer en société", href: "/blog/micro-entreprise-quand-passer-en-societe" },
+      { label: "Auto-entrepreneur : justifier ses revenus", href: "/blog/auto-entrepreneur-justifier-revenus-attestation" },
+      { label: "À quoi sert une attestation d'expert-comptable", href: "/blog/attestation-expert-comptable-a-quoi-ca-sert" },
     ],
   },
   {

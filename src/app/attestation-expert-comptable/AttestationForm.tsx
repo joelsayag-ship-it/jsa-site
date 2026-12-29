@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { DELAI, EXPRESS, prix } from "./attestations-data";
+import { DELAI, EXPRESS, prixHtTtc } from "./attestations-data";
 import { origineDemande } from "@/lib/origine-contact";
 import { suivreLead } from "@/lib/suivi";
 
@@ -99,7 +99,7 @@ export default function AttestationForm({
           </p>
           <ul className="space-y-3 text-sm text-gray-700">
             {[
-              `À partir de ${prix(prixMin)}`,
+              `À partir de ${prixHtTtc(prixMin)}`,
               expressPossible
                 ? `Attestation signée sous ${delai} après réception des pièces`
                 : `Remis sous ${delai} après réception des éléments`,

@@ -80,7 +80,7 @@ export const ATTESTATIONS: Attestation[] = [
     label: "Attestation de revenus",
     prixMin: 200,
     populaire: true,
-    title: "Attestation de revenus expert-comptable en ligne, dès 200 € HT",
+    title: "Attestation de revenus expert-comptable pour location ou prêt",
     description:
       "Indépendant, micro-entrepreneur, freelance ou dirigeant : attestation de revenus signée par un expert-comptable, pour une location, un prêt ou un dossier administratif. Dès 200 € HT.",
     h1: "Attestation de revenus par un expert-comptable en ligne",

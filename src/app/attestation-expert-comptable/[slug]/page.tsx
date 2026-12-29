@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import Footer from "../../components/Footer";
 import AttestationForm from "../AttestationForm";
 import AvisAttestations from "../AvisAttestations";
+import SectionsComplementaires from "../SectionsComplementaires";
 import { avisParNoms } from "../../components/avis-clients";
-import { ATTESTATIONS, DELAI, EXPRESS, getAttestation, prix, type Attestation } from "../attestations-data";
+import { ATTESTATIONS, DELAI, EXPRESS, getAttestation, prixHtTtc, type Attestation } from "../attestations-data";
 import { Badge, BASE_PATH, CheckItem, CtaButton, Etapes, Faq, JsonLd, LiensGrid, SITE_URL } from "../ui";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -53,7 +54,7 @@ const faqCommune = (a: Attestation) =>
     : [
   {
     q: "Combien coûte cette attestation et sous quel délai ?",
-    a: `À partir de ${prix(a.prixMin)}, selon le nombre de périodes et de pièces à vérifier. Le prix exact vous est communiqué avant toute intervention. L'attestation est signée sous ${DELAI} après réception des pièces complètes, ou ${EXPRESS} avec le service express (supplément annoncé à l'avance).`,
+    a: `À partir de ${prixHtTtc(a.prixMin)}, selon le nombre de périodes et de pièces à vérifier. Le prix exact vous est communiqué avant toute intervention. L'attestation est signée sous ${DELAI} après réception des pièces complètes, ou ${EXPRESS} avec le service express (supplément annoncé à l'avance).`,
   },
   {
     q: "Faut-il être client du cabinet ?",
@@ -129,7 +130,7 @@ export default async function AttestationTypePage({ params }: Props) {
               <span className="text-gray-700">{a.label}</span>
             </nav>
             <div className="mb-5">
-              <Badge>Dès {prix(a.prixMin)} · Sous {a.delai ?? DELAI}</Badge>
+              <Badge>Dès {prixHtTtc(a.prixMin)} · Sous {a.delai ?? DELAI}</Badge>
             </div>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-[1.1] tracking-tight mb-5">
               {a.h1}
@@ -181,6 +182,8 @@ export default async function AttestationTypePage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        <SectionsComplementaires sections={a.sections} />
 
         {/* ── EXEMPLE ──────────────────────────────────────── */}
         <section className="bg-white py-16 md:py-20 px-4 md:px-8">

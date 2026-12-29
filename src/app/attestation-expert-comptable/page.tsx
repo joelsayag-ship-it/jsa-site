@@ -4,7 +4,7 @@ import Image from "next/image";
 import Footer from "../components/Footer";
 import { LIEN_AVIS_GOOGLE, avisParNoms } from "../components/avis-clients";
 import AttestationForm from "./AttestationForm";
-import { ATTESTATIONS, DELAI, EXPRESS, EXPRESS_CONDITIONS, PRIX_APPEL, prix } from "./attestations-data";
+import { ATTESTATIONS, DELAI, EXPRESS, EXPRESS_CONDITIONS, PRIX_APPEL, PRIX_APPEL_HT_TTC, prix, prixHtTtc, prixTtc } from "./attestations-data";
 import { Badge, BASE_PATH, CheckItem, CtaButton, Etapes, Faq, JsonLd, LiensGrid, SITE_URL } from "./ui";
 
 const PAGE_URL = `${SITE_URL}${BASE_PATH}`;
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Combien coûte une attestation d'expert-comptable ?",
-    a: `Une attestation simple, sur un exercice et à partir de pièces complètes, démarre à ${PRIX_APPEL}. Le prix augmente avec le nombre de périodes, le volume de pièces à vérifier ou un formulaire spécifique à remplir : un dossier Bpifrance, comme un état récapitulatif des dépenses, démarre à 400 € HT. Le prix exact vous est communiqué avant toute intervention.`,
+    a: `Une attestation simple, sur un exercice et à partir de pièces complètes, démarre à ${PRIX_APPEL_HT_TTC}. Le prix augmente avec le nombre de périodes, le volume de pièces à vérifier ou un formulaire spécifique à remplir : un dossier Bpifrance, comme un état récapitulatif des dépenses, démarre à ${prixHtTtc(400)}. Le prix exact vous est communiqué avant toute intervention.`,
   },
   {
     q: "Quel est le délai pour obtenir l'attestation ?",
@@ -74,6 +74,7 @@ export default function AttestationExpertComptablePage() {
           "@type": "Service",
           name: "Attestation d'expert-comptable en ligne",
           serviceType: "Attestation d'expert-comptable",
+          description: `Attestation signée par un expert-comptable inscrit à l'Ordre (JSA Expertise, Joël Sayag), en mission ponctuelle sans abonnement, même pour un non-client. 100 % en ligne, partout en France. À partir de ${PRIX_APPEL_HT_TTC}, sous ${DELAI} après réception du dossier complet, prix confirmé avant intervention.`,
           url: PAGE_URL,
           areaServed: { "@type": "Country", name: "France" },
           provider: {
@@ -145,19 +146,27 @@ export default function AttestationExpertComptablePage() {
               <p className="text-lg text-gray-600 leading-relaxed mb-8">
                 Pour louer un logement, obtenir un prêt immobilier, ou pour un dossier France Travail ou Bpifrance,
                 on vous demande une attestation comptable signée par un expert-comptable ? Envoyez votre demande,
-                recevez la liste des pièces sous 24 h et votre attestation sous {DELAI}.
+                recevez la liste des pièces sous 24 h et votre attestation sous {DELAI} après réception du dossier
+                complet.
               </p>
               <CtaButton />
-              <div className="flex flex-wrap items-center gap-5 mt-6 text-sm text-gray-500">
-                {[`Dès ${PRIX_APPEL}`, `Sous ${DELAI}`, `Express ${EXPRESS}`, "Prix confirmé avant intervention"].map((item) => (
-                  <span key={item} className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-turquoise-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 mt-6 text-sm text-gray-500">
+                {[
+                  `Dès ${PRIX_APPEL_HT_TTC}`,
+                  `Sous ${DELAI}`,
+                  "Sans abonnement ni engagement annuel",
+                  "Même si vous n'êtes pas client du cabinet",
+                  "Tarif confirmé avant intervention",
+                  `Express ${EXPRESS}`,
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <svg className="w-4 h-4 text-turquoise-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                     </svg>
                     {item}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
             <div className="flex justify-center md:justify-end">
               <div className="relative">
@@ -260,12 +269,18 @@ export default function AttestationExpertComptablePage() {
                   {ATTESTATIONS.map((a) => (
                     <tr key={a.slug} className="border-t border-gray-100">
                       <td className="px-4 py-3 text-gray-800">{a.label}</td>
-                      <td className="px-4 py-3 text-right font-bold text-gray-900 whitespace-nowrap">{prix(a.prixMin)}</td>
+                      <td className="px-4 py-3 text-right font-bold text-gray-900 whitespace-nowrap">
+                        {prix(a.prixMin)}
+                        <span className="block text-xs font-normal text-gray-500">{prixTtc(a.prixMin)}</span>
+                      </td>
                     </tr>
                   ))}
                   <tr className="border-t border-gray-100">
                     <td className="px-4 py-3 text-gray-800">Autre attestation</td>
-                    <td className="px-4 py-3 text-right font-bold text-gray-900 whitespace-nowrap">{PRIX_APPEL}</td>
+                    <td className="px-4 py-3 text-right font-bold text-gray-900 whitespace-nowrap">
+                      {PRIX_APPEL}
+                      <span className="block text-xs font-normal text-gray-500">{prixTtc(200)}</span>
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -278,7 +293,7 @@ export default function AttestationExpertComptablePage() {
                   <CheckItem>Le service express, pour une attestation {EXPRESS}</CheckItem>
                 </ul>
                 <p className="text-xs text-gray-500 mt-4 leading-relaxed">
-                  Repère : une attestation simple sur un exercice démarre à {PRIX_APPEL} ; une autre attestation
+                  Repère : une attestation simple sur un exercice démarre à {PRIX_APPEL_HT_TTC} ; une autre attestation
                   (assurance, franchiseur, organisme) également, sur devis selon le travail de vérification.
                 </p>
               </div>
@@ -495,7 +510,7 @@ export default function AttestationExpertComptablePage() {
                 },
                 {
                   t: "Prix clair",
-                  d: `À partir de ${PRIX_APPEL} pour une attestation simple. Le prix exact vous est donné avant toute intervention : pas de surprise sur la facture.`,
+                  d: `À partir de ${PRIX_APPEL_HT_TTC} pour une attestation simple. Le prix exact vous est donné avant toute intervention : pas de surprise sur la facture.`,
                 },
               ].map((c) => (
                 <div key={c.t} className="bg-white rounded-2xl p-6 shadow-sm">

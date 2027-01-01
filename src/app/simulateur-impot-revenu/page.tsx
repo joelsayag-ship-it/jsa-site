@@ -65,11 +65,11 @@ const tranches = P.brackets.map((b, i) => ({
 const FAQS = [
   {
     q: "Quel est le barème de l'impôt 2027 sur les revenus 2026 ?",
-    a: `Le projet de loi de finances pour 2027 relève les tranches de 2,1 % : 0 % jusqu'à ${fmt(P.brackets[0].max)}, 11 % jusqu'à ${fmt(P.brackets[1].max)}, 30 % jusqu'à ${fmt(P.brackets[2].max)}, 41 % jusqu'à ${fmt(P.brackets[3].max)} et 45 % au-delà, par part de quotient familial. Ces montants restent provisoires jusqu'au vote définitif de la loi de finances.`,
+    a: `La loi de finances pour 2027 (loi n° 2026-1330 du 30 décembre 2026, publiée au Journal officiel du 31 décembre), relève les tranches de 2,2 % : 0 % jusqu'à ${fmt(P.brackets[0].max)}, 11 % jusqu'à ${fmt(P.brackets[1].max)}, 30 % jusqu'à ${fmt(P.brackets[2].max)}, 41 % jusqu'à ${fmt(P.brackets[3].max)} et 45 % au-delà, par part de quotient familial.`,
   },
   {
-    q: "Quand le barème 2027 sera-t-il définitif ?",
-    a: "Le projet de loi de finances a été déposé le 1er octobre 2026 et il est examiné par le Parlement jusqu'à la fin de l'année. Les montants définitifs sont connus avec la publication de la loi de finances, en général fin décembre. Le simulateur sera mis à jour à ce moment-là.",
+    q: "Le barème 2027 est-il définitif ?",
+    a: "Oui. Le projet de loi de finances prévoyait une hausse des tranches de 2,1 % ; la loi adoptée en décembre 2026 l'a portée à 2,2 %. Le simulateur utilise les montants de la loi publiée au Journal officiel du 31 décembre 2026. La même loi plafonne l'abattement de 10 % sur les pensions de retraite à 1 000 € par foyer, un point que le simulateur ne prend pas en compte.",
   },
   {
     q: "Comment saisir ma rémunération de dirigeant de SASU ou d'EURL ?",
@@ -81,7 +81,7 @@ const FAQS = [
   },
   {
     q: "Qu'est-ce que la décote ?",
-    a: `La décote réduit l'impôt des foyers faiblement imposés. Selon le projet de loi de finances pour 2027, elle est égale à ${fmt(P.decote.forfaitCelib)} pour une personne seule, ou ${fmt(P.decote.forfaitCouple)} pour un couple soumis à imposition commune, diminués de 45,25 % du montant de l'impôt brut. Le simulateur l'applique automatiquement.`,
+    a: `La décote réduit l'impôt des foyers faiblement imposés. Pour l'impôt 2027, elle est égale à ${fmt(P.decote.forfaitCelib)} pour une personne seule, ou ${fmt(P.decote.forfaitCouple)} pour un couple soumis à imposition commune, diminués de 45,25 % du montant de l'impôt brut. Le simulateur l'applique automatiquement.`,
   },
   {
     q: "Quelle différence entre taux marginal et taux moyen ?",
@@ -111,7 +111,7 @@ export default function SimulateurImpotRevenuPage() {
                 <span className="text-turquoise-500">2027 (revenus 2026)</span>
               </h1>
               <p className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
-                Estimez votre impôt 2027 sur les revenus 2026 avec le nouveau barème du projet de loi de finances.
+                Estimez votre impôt 2027 sur les revenus 2026 avec le barème définitif de la loi de finances pour 2027.
                 Pour les freelances, dirigeants de SASU ou d&apos;EURL, micro-entrepreneurs et LMNP.
               </p>
             </div>
@@ -132,7 +132,7 @@ export default function SimulateurImpotRevenuPage() {
               Barème de l&apos;impôt 2027 sur les revenus 2026
             </h2>
             <p className="text-gray-700 leading-relaxed mb-6">
-              Le projet de loi de finances pour 2027 relève toutes les tranches de 2,1 % pour tenir compte de
+              La loi de finances pour 2027 relève toutes les tranches de 2,2 % pour tenir compte de
               l&apos;inflation. Les taux restent inchangés. Le barème s&apos;applique au revenu net imposable divisé par
               le nombre de parts du foyer.
             </p>
@@ -155,8 +155,8 @@ export default function SimulateurImpotRevenuPage() {
               </table>
             </div>
             <p className="text-xs text-gray-500 mt-3">
-              Plafond de l&apos;avantage du quotient familial : {fmt(P.plafondDemiPart)}{" "}par demi-part. Montants du projet
-              de loi de finances pour 2027, provisoires jusqu&apos;au vote définitif.
+              Plafond de l&apos;avantage du quotient familial : {fmt(P.plafondDemiPart)}{" "}par demi-part. Montants de la loi de
+              finances pour 2027 (Journal officiel du 31 décembre 2026).
             </p>
           </div>
         </section>
@@ -199,7 +199,7 @@ export default function SimulateurImpotRevenuPage() {
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-2">Exemples de calcul de l&apos;impôt 2027</h2>
             <p className="text-sm text-gray-500 mb-6">
-              Calculés avec le simulateur, barème du projet de loi de finances pour 2027.
+              Calculés avec le simulateur, barème de la loi de finances pour 2027.
             </p>
             <div className="grid md:grid-cols-3 gap-5">
               {exemples.map((e) => (
@@ -280,7 +280,7 @@ export default function SimulateurImpotRevenuPage() {
                 name: "Simulateur d'impôt sur le revenu 2027",
                 url: URL_PAGE,
                 description:
-                  "Simulateur gratuit de l'impôt 2027 sur les revenus 2026 : barème du projet de loi de finances pour 2027, parts fiscales, quotient familial, décote et crédits d'impôt.",
+                  "Simulateur gratuit de l'impôt 2027 sur les revenus 2026 : barème de la loi de finances pour 2027, parts fiscales, quotient familial, décote et crédits d'impôt.",
                 applicationCategory: "FinanceApplication",
                 operatingSystem: "Web",
                 inLanguage: "fr-FR",

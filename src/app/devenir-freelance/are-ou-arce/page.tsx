@@ -13,13 +13,13 @@ const SLUG = "are-ou-arce";
 const PAGE_URL = `${SITE_URL}${urlChapitre(SLUG)}`;
 
 export const metadata: Metadata = {
-  title: "ARE ou ARCE en 2026 : que choisir quand on crée son entreprise ?",
+  title: "ARE ou ARCE en 2027 : que choisir quand on crée son entreprise ?",
   description:
-    "Maintien de l'ARE ou capital ARCE : règles 2026 (60 % des droits, plafond de cumul, 2e versement), calcul du cumul en micro, EURL et SASU, exemples chiffrés.",
+    "Maintien de l'ARE ou capital ARCE : règles 2027 (60 % des droits, plafond de cumul, 2e versement), calcul du cumul en micro, EURL et SASU, exemples chiffrés.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "ARE ou ARCE : garder son chômage ou le prendre en capital ?",
-    description: "Les règles 2026 de France Travail et trois scénarios chiffrés pour choisir.",
+    description: "Les règles de France Travail en vigueur en 2027 et trois scénarios chiffrés pour choisir.",
     url: PAGE_URL,
     type: "article",
   },
@@ -100,7 +100,7 @@ const PLAN = [
   { id: "arce", label: "L'ARCE : montant et versements" },
   { id: "scenarios", label: "Trois scénarios chiffrés" },
   { id: "choisir", label: "Comment choisir" },
-  { id: "rappels-are", label: "Rappels sur l'ARE en 2026" },
+  { id: "rappels-are", label: "Rappels sur l'ARE en 2027" },
 ];
 
 export default function Page() {
@@ -225,7 +225,7 @@ export default function Page() {
         <li>
           <strong>Avoir obtenu l&apos;ACRE</strong>{" "}: c&apos;est une condition de l&apos;ARCE. Depuis 2026, l&apos;ACRE
           se demande à l&apos;Urssaf dans les 60 jours du début d&apos;activité (voir le chapitre{" "}
-          <A href={urlChapitre("acre")}>ACRE 2026</A>).
+          <A href={urlChapitre("acre")}>ACRE 2027</A>).
         </li>
         <li>
           <strong>Créer après la fin du contrat</strong> qui a ouvert vos droits, et au plus tôt à votre inscription à
@@ -321,7 +321,7 @@ export default function Page() {
         <A href="/ressources/simulateur-are-arce">simulateur ARE ou ARCE</A>, qui reprend les formules de ce chapitre.
       </P>
 
-      <H2 id="rappels-are">Rappels sur l&apos;ARE en 2026</H2>
+      <H2 id="rappels-are">Rappels sur l&apos;ARE en 2027</H2>
       <Ul>
         <li>
           <strong>Montant journalier brut</strong> : le plus élevé entre 40,4 % du salaire journalier de référence plus
@@ -343,7 +343,7 @@ export default function Page() {
         </li>
         <li>
           <strong>Différés avant le premier paiement</strong>{" "}: différé lié aux congés payés (30 jours au plus), différé
-          lié aux indemnités supérieures au minimum légal (montant divisé par 111,8 en 2026, 150 jours au plus), puis 7
+          lié aux indemnités supérieures au minimum légal (montant divisé par un coefficient indexé sur le plafond de la Sécurité sociale, 111,8 en 2026, 150 jours au plus), puis 7
           jours d&apos;attente.
         </li>
       </Ul>

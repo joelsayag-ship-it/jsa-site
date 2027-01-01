@@ -7,13 +7,13 @@ const SLUG = "acre";
 const PAGE_URL = `${SITE_URL}${urlChapitre(SLUG)}`;
 
 export const metadata: Metadata = {
-  title: "ACRE 2026 : nouvelles règles, demande sous 60 jours, calcul",
+  title: "ACRE 2027 : conditions, demande sous 60 jours, calcul",
   description:
-    "ACRE 2026 : exonération ramenée à 25 %, plus automatique, demande à l'Urssaf sous 60 jours. Conditions, micro-entreprise, EURL, SASU et exemples calculés avec le moteur Urssaf.",
+    "ACRE 2027 : exonération de 25 %, demande à l'Urssaf sous 60 jours, seuils 2027. Conditions, micro-entreprise, EURL, SASU et exemples calculés avec le moteur Urssaf.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "ACRE 2026 : nouvelles règles, demande sous 60 jours et calcul de l'exonération",
-    description: "Ce qui a changé au 1er janvier et au 1er juillet 2026, et ce que l'ACRE vous fait vraiment économiser.",
+    title: "ACRE 2027 : conditions, demande sous 60 jours et calcul de l'exonération",
+    description: "Les règles en vigueur en 2027, ce qui a changé en 2026 et ce que l'ACRE vous fait vraiment économiser.",
     url: PAGE_URL,
     type: "article",
   },
@@ -33,16 +33,16 @@ const EXEMPLES = NIVEAUX.map((n) => {
 
 const FAQS: Faq[] = [
   {
-    q: "L'ACRE est-elle encore automatique en 2026 ?",
+    q: "L'ACRE est-elle automatique en 2027 ?",
     a: "Non. Jusqu'au 31 décembre 2025, l'ACRE était accordée sans démarche pour la plupart des créateurs. Depuis le 1er janvier 2026, il faut la demander à l'Urssaf au plus tard le 60e jour qui suit le début d'activité. L'Urssaf répond sous 30 jours ; sans réponse, la demande est acceptée.",
   },
   {
-    q: "Combien fait-on économiser l'ACRE en 2026 ?",
-    a: "Hors micro-entreprise, l'exonération est égale au quart (25 %) des cotisations concernées si votre revenu ne dépasse pas 75 % du plafond de la Sécurité sociale, soit 36 045 € en 2026. Elle diminue ensuite et s'annule à 48 060 €. Elle dure 12 mois et ne porte ni sur la retraite complémentaire ni sur la CSG-CRDS.",
+    q: "Combien fait-on économiser l'ACRE en 2027 ?",
+    a: "Hors micro-entreprise, l'exonération est égale au quart (25 %) des cotisations concernées si votre revenu ne dépasse pas 75 % du plafond de la Sécurité sociale, soit 36 675 € en 2027 (plafond de la Sécurité sociale de 48 900 €). Elle diminue ensuite et s'annule à 48 900 €. Elle dure 12 mois et ne porte ni sur la retraite complémentaire ni sur la CSG-CRDS.",
   },
   {
-    q: "Quel est le taux ACRE pour une micro-entreprise en 2026 ?",
-    a: "Pour une micro-entreprise créée ou reprise depuis le 1er juillet 2026, le taux de cotisation est ramené à 75 % du taux normal (exemple officiel : 15,9 % au lieu de 21,2 %), jusqu'à la fin du 3e trimestre civil qui suit le début d'activité. Avant le 1er juillet 2026, la réduction était de 50 %.",
+    q: "Quel est le taux ACRE pour une micro-entreprise en 2027 ?",
+    a: "Pour une micro-entreprise créée ou reprise depuis le 1er juillet 2026, donc pour les créations de 2027, le taux de cotisation est ramené à 75 % du taux normal (exemple officiel : 15,9 % au lieu de 21,2 %), jusqu'à la fin du 3e trimestre civil qui suit le début d'activité. Avant le 1er juillet 2026, la réduction était de 50 %.",
   },
   {
     q: "L'ACRE sert-elle à quelque chose en SASU sans salaire ?",
@@ -55,7 +55,7 @@ const FAQS: Faq[] = [
 ];
 
 const PLAN = [
-  { id: "changements-2026", label: "Ce qui a changé en 2026" },
+  { id: "changements-2026", label: "Les règles depuis 2026" },
   { id: "conditions", label: "Qui peut en bénéficier" },
   { id: "montant", label: "Le montant de l'exonération" },
   { id: "exemples", label: "Exemples calculés" },
@@ -73,19 +73,20 @@ export default function Page() {
       sources={["spAcre", "spAcreActu", "cssL1316_4", "cssD1316_1", "spPass", "spArce", "urssafModeles"]}
       chapo={
         <p>
-          L&apos;ACRE a beaucoup changé en 2026 : elle n&apos;est plus automatique, elle se demande dans un délai de 60
-          jours et l&apos;exonération est plafonnée à 25 % des cotisations. Ce qu&apos;il faut savoir, et ce qu&apos;elle
+          L&apos;ACRE a beaucoup changé en 2026 et ces règles s&apos;appliquent toujours en 2027 : elle n&apos;est plus
+          automatique, elle se demande dans un délai de 60 jours et l&apos;exonération est plafonnée à 25 % des
+          cotisations. Ce qu&apos;il faut savoir, et ce qu&apos;elle
           vous fait vraiment économiser selon votre statut.
         </p>
       }
     >
-      <H2 id="changements-2026">Ce qui a changé en 2026</H2>
+      <H2 id="changements-2026">Les règles en vigueur depuis 2026</H2>
       <Tableau
         premiereColonneLarge
-        entetes={["", "Jusqu'en 2025", "En 2026"]}
+        entetes={["", "Jusqu'en 2025", "Depuis 2026 (et en 2027)"]}
         lignes={[
           ["Démarche", "Automatique pour la plupart des créateurs", "Demande obligatoire à l'Urssaf dans les 60 jours du début d'activité (depuis le 1er janvier 2026)"],
-          ["Exonération hors micro", "Plus large (exonération des cotisations concernées jusqu'à 75 % du PASS)", "25 % des cotisations concernées, dégressive au-delà de 36 045 €, nulle à partir de 48 060 €"],
+          ["Exonération hors micro", "Plus large (exonération des cotisations concernées jusqu'à 75 % du PASS)", "25 % des cotisations concernées, dégressive au-delà de 75 % du PASS (36 675 € en 2027), nulle à partir du PASS (48 900 €)"],
           ["Micro-entreprise", "Cotisations réduites de 50 %", "Cotisations réduites de 25 % pour les créations depuis le 1er juillet 2026"],
         ]}
         legende="Article 23 de la loi de financement de la Sécurité sociale pour 2026 (loi n° 2025-1403 du 30 décembre 2025) et décret n° 2026-69 du 6 février 2026."
@@ -134,7 +135,7 @@ export default function Page() {
           [`De ${euros(ACRE_SEUIL_TOTAL)} à ${euros(ACRE_SEUIL_FIN)}`, "Dégressive, de 25 % à 0"],
           [`À partir de ${euros(ACRE_SEUIL_FIN)} (1 PASS)`, "Aucune"],
         ]}
-        legende="Plafond annuel de la Sécurité sociale (PASS) 2026 : 48 060 €. Il passera à 48 900 € en 2027."
+        legende="Plafond annuel de la Sécurité sociale (PASS) 2027 : 48 900 € (arrêté du 18 novembre 2026). Il était de 48 060 € en 2026."
       />
       <H3>Président de SASU</H3>
       <P>
@@ -150,8 +151,8 @@ export default function Page() {
       <H2 id="exemples">Exemples calculés avec le moteur de l&apos;Urssaf</H2>
       <P>
         Cotisations annuelles du dirigeant la première année, sans puis avec l&apos;ACRE, pour une activité libérale non
-        réglementée. Calcul réalisé avec les modèles officiels de l&apos;Urssaf (règles au 1er juillet 2026), la même
-        méthode que notre <A href="/ressources/simulateur-sasu-eurl">simulateur SASU ou EURL</A>.
+        réglementée. Calcul réalisé avec les modèles officiels de l&apos;Urssaf (règles au 1er juillet 2026, les modèles 2027
+        n&apos;étant pas encore publiés), la même méthode que notre <A href="/ressources/simulateur-sasu-eurl">simulateur SASU ou EURL</A>.
       </P>
       {EXEMPLES.length > 0 ? (
         <Tableau
@@ -164,7 +165,7 @@ export default function Page() {
             `${euros(e.sans.eurl.cotisations)} / ${euros(e.avec.eurl.cotisations)}`,
             <strong key="e">{euros(e.sans.eurl.cotisations - e.avec.eurl.cotisations)}</strong>,
           ])}
-          legende="SASU : coût total de la rémunération pour la société (salaire brut et cotisations patronales). EURL à l'IS : rémunération du gérant, cotisations comprises. Célibataire sans enfant, création en 2026, année pleine."
+          legende="SASU : coût total de la rémunération pour la société (salaire brut et cotisations patronales). EURL à l'IS : rémunération du gérant, cotisations comprises. Célibataire sans enfant, année pleine, barèmes de cotisations 2026 : les seuils 2027 sont un peu plus élevés."
         />
       ) : (
         <P>Les exemples chiffrés sont momentanément indisponibles.</P>
@@ -181,11 +182,11 @@ export default function Page() {
         d&apos;affaires. Pour une création ou une reprise depuis le <strong>1er juillet 2026</strong>, ce taux est égal à{" "}
         <strong>75 % du taux normal</strong>{" "}(exemple officiel : 15,9 % au lieu de 21,2 % pour une activité de services
         commerciale). Il s&apos;applique jusqu&apos;à la fin du 3e trimestre civil qui suit le début d&apos;activité :
-        pour un début le 3 septembre 2026, jusqu&apos;au 30 juin 2027.
+        pour un début le 3 février 2027, jusqu&apos;au 31 décembre 2027.
       </P>
       <P>
         Pour une micro-entreprise créée entre le 1er janvier et le 30 juin 2026, l&apos;ancienne réduction de 50 %
-        s&apos;applique en principe : vérifiez le taux indiqué sur votre espace Urssaf.
+        s&apos;appliquait en principe : vérifiez le taux indiqué sur votre espace Urssaf.
       </P>
 
       <H2 id="demande">Faire la demande : 60 jours, pas un de plus</H2>

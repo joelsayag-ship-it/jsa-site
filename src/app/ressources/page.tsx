@@ -21,7 +21,7 @@ const TOOLS = [
     ),
     title: "Simulateur Impôt sur le Revenu 2027",
     description:
-      "Estimez votre impôt 2027 sur les revenus 2026 avec le barème du projet de loi de finances : parts, décote, crédits d&apos;impôt.",
+      "Estimez votre impôt 2027 sur les revenus 2026 avec le barème de la loi de finances pour 2027 : parts, décote, crédits d&apos;impôt.",
     badge: "Nouveau",
   },
   {
@@ -80,7 +80,7 @@ const TOOLS = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
       </svg>
     ),
-    title: "Simulateur ARE ou ARCE 2026",
+    title: "Simulateur ARE ou ARCE 2027",
     description:
       "Garder son chômage ou le prendre en capital : ARCE, cumul de l'ARE avec vos revenus et plafond de 60 %, comparés sur 24 mois.",
     badge: "Nouveau",

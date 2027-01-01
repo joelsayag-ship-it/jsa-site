@@ -7,7 +7,7 @@ const SLUG = "remuneration-sasu-eurl";
 const PAGE_URL = `${SITE_URL}${urlChapitre(SLUG)}`;
 
 export const metadata: Metadata = {
-  title: "Rémunération du dirigeant SASU et EURL 2026 : cotisations et net",
+  title: "Rémunération du dirigeant SASU et EURL 2027 : cotisations et net",
   description:
     "Salaire du président de SASU ou rémunération du gérant d'EURL : cotisations, impôt, réforme de l'assiette des indépendants, exemples calculés avec le moteur de l'Urssaf.",
   alternates: { canonical: PAGE_URL },
@@ -79,7 +79,7 @@ export default function Page() {
       chapo={
         <p>
           En SASU comme en EURL, c&apos;est vous qui fixez votre rémunération. Mais pour une même somme dépensée par la
-          société, ce qui arrive sur votre compte personnel varie beaucoup selon le statut. Les règles 2026 et des
+          société, ce qui arrive sur votre compte personnel varie beaucoup selon le statut. Les règles en vigueur et des
           exemples calculés avec les modèles officiels de l&apos;Urssaf.
         </p>
       }
@@ -102,8 +102,8 @@ export default function Page() {
       <P>
         Pour chaque montant, la société consacre toute la somme à la rémunération du dirigeant (pas de dividendes,
         EURL à l&apos;impôt sur les sociétés). Calcul avec le moteur et les modèles officiels de l&apos;Urssaf, règles
-        au 1er juillet 2026, activité libérale non réglementée, célibataire sans enfant, hors première année et sans
-        ACRE.
+        au 1er juillet 2026 (l&apos;Urssaf n&apos;a pas encore publié ses modèles 2027 : les montants seront actualisés à
+        leur sortie), activité libérale non réglementée, célibataire sans enfant, hors première année et sans ACRE.
       </P>
       {EXEMPLES.length > 0 ? (
         <Tableau
@@ -171,8 +171,8 @@ export default function Page() {
           cotisations et la CSG-CRDS. Appliquée depuis avril 2026 aux revenus 2025 et aux cotisations 2026.
         </li>
         <li>
-          <strong>Cotisations provisionnelles la première année</strong>{" "}: en 2026, l&apos;Urssaf appelle des forfaits de
-          début d&apos;activité (96 € de maladie-maternité, 1 631 € de retraite de base, 739 € de retraite
+          <strong>Cotisations provisionnelles la première année</strong>{" "}: l&apos;Urssaf appelle des forfaits de
+          début d&apos;activité, revalorisés chaque année avec le plafond de la Sécurité sociale (en 2026 : 96 € de maladie-maternité, 1 631 € de retraite de base, 739 € de retraite
           complémentaire, 119 € d&apos;invalidité-décès, 886 € de CSG-CRDS, 120 € de formation professionnelle), puis
           régularise sur le revenu réel.
         </li>
@@ -196,7 +196,7 @@ export default function Page() {
       <Encart type="exemple" titre="Pour estimer votre impôt personnel">
         <p>
           Notre <A href="/simulateur-impot-revenu">simulateur d&apos;impôt sur le revenu 2027</A>{" "}calcule l&apos;impôt sur
-          vos revenus 2026 avec le barème du projet de loi de finances pour 2027.
+          vos revenus 2026 avec le barème de la loi de finances pour 2027.
         </p>
       </Encart>
 

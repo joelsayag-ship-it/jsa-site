@@ -438,7 +438,7 @@ export const ATTESTATIONS: Attestation[] = [
     ],
     liens: [
       { label: "Simulateur SASU ou EURL", href: "/ressources/simulateur-sasu-eurl" },
-      { label: "Comment créer sa société en 2026", href: "/blog/comment-creer-sa-societe-2026" },
+      { label: "Comment créer sa société en 2027", href: "/blog/comment-creer-sa-societe-2026" },
       { label: "Fixer son TJM de freelance", href: "/blog/fixer-son-tjm-freelance-methode-calcul" },
     ],
     mission: {
@@ -647,7 +647,7 @@ export const ATTESTATIONS: Attestation[] = [
       },
     ],
     liens: [
-      { label: "Comment créer sa société en 2026", href: "/blog/comment-creer-sa-societe-2026" },
+      { label: "Comment créer sa société en 2027", href: "/blog/comment-creer-sa-societe-2026" },
       { label: "État récapitulatif des dépenses Bpifrance : le guide", href: "/blog/etat-recapitulatif-depenses-bpifrance-expert-comptable" },
     ],
   },

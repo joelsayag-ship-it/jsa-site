@@ -8,8 +8,8 @@ export const SECTION_URL = `${SITE_URL}${SECTION_PATH}`;
 export const SECTION_NOM = "Devenir freelance";
 
 /** Date de la dernière vérification des règles et chiffres sur les sources officielles. */
-export const DATE_VERIFICATION = "4 novembre 2026";
-export const DATE_MAJ_ISO = "2026-11-04";
+export const DATE_VERIFICATION = "1er janvier 2027";
+export const DATE_MAJ_ISO = "2027-01-01";
 
 export type Chapitre = {
   slug: string;
@@ -34,12 +34,12 @@ export const CHAPITRES: Chapitre[] = [
     court: "ARE ou ARCE",
     titre: "ARE ou ARCE : garder son chômage ou le prendre en capital ?",
     resume:
-      "Maintien de l'allocation, plafond de 60 %, capital ARCE, retour au reliquat : les règles 2026 et des exemples chiffrés.",
+      "Maintien de l'allocation, plafond de 60 %, capital ARCE, retour au reliquat : les règles en vigueur et des exemples chiffrés.",
   },
   {
     slug: "acre",
-    court: "ACRE 2026",
-    titre: "ACRE 2026 : nouvelles règles, demande sous 60 jours et calcul de l'exonération",
+    court: "ACRE 2027",
+    titre: "ACRE 2027 : conditions, demande sous 60 jours et calcul de l'exonération",
     resume:
       "Exonération ramenée à 25 %, demande obligatoire, cas de la micro-entreprise, de l'EURL et de la SASU.",
   },
@@ -55,7 +55,7 @@ export const CHAPITRES: Chapitre[] = [
     court: "Dividendes",
     titre: "Dividendes en SASU et en EURL : flat tax à 31,4 %, cotisations et calcul",
     resume:
-      "Prélèvement forfaitaire de 31,4 % en 2026, option pour le barème, piège des 10 % en EURL, salaire ou dividendes chiffrés.",
+      "Prélèvement forfaitaire de 31,4 % en 2026 et 2027, option pour le barème, piège des 10 % en EURL, salaire ou dividendes chiffrés.",
   },
 ];
 

@@ -15,12 +15,12 @@ import { SOURCES, type CleSource } from "./sources";
 import { A, Badge, Encart, JsonLd, Tableau, type Faq } from "./ui";
 
 export const metadata: Metadata = {
-  title: "Devenir freelance en 2026 : le guide complet, étape par étape",
+  title: "Devenir freelance en 2027 : le guide complet, étape par étape",
   description:
-    "Quitter son CDI, garder le chômage (ARE ou ARCE), ACRE, choisir entre micro, EURL et SASU, se rémunérer : le parcours complet pour devenir freelance en 2026, règles vérifiées.",
+    "Quitter son CDI, garder le chômage (ARE ou ARCE), ACRE, choisir entre micro, EURL et SASU, se rémunérer : le parcours complet pour devenir freelance en 2027, règles vérifiées.",
   alternates: { canonical: SECTION_URL },
   openGraph: {
-    title: "Devenir freelance en 2026 : le guide complet, de la démission au premier salaire",
+    title: "Devenir freelance en 2027 : le guide complet, de la démission au premier salaire",
     description:
       "Le parcours pas à pas d'un salarié qui devient freelance : chômage, aides, statut, rémunération, première année.",
     url: SECTION_URL,
@@ -134,8 +134,8 @@ const ETAPES: Etape[] = [
     ),
     liens: [
       { label: "ARE ou ARCE", href: urlChapitre("are-ou-arce") },
-      { label: "ACRE 2026", href: urlChapitre("acre") },
-      { label: "Créer sa société en 2026", href: "/blog/comment-creer-sa-societe-2026" },
+      { label: "ACRE 2027", href: urlChapitre("acre") },
+      { label: "Créer sa société en 2027", href: "/blog/comment-creer-sa-societe-2026" },
     ],
   },
   {
@@ -182,7 +182,7 @@ export default function Page() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Devenir freelance en 2026 : le guide complet",
+          name: "Devenir freelance en 2027 : le guide complet",
           url: SECTION_URL,
           inLanguage: "fr-FR",
           dateModified: DATE_MAJ_ISO,
@@ -219,10 +219,10 @@ export default function Page() {
               <span className="text-gray-700">{SECTION_NOM}</span>
             </nav>
             <div className="mb-5">
-              <Badge>Guide 2026 · Règles vérifiées le {DATE_VERIFICATION}</Badge>
+              <Badge>Guide 2027 · Règles vérifiées le {DATE_VERIFICATION}</Badge>
             </div>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-[1.1] tracking-tight mb-5 max-w-4xl">
-              Devenir freelance en 2026 : le guide complet,{" "}
+              Devenir freelance en 2027 : le guide complet,{" "}
               <span className="text-turquoise-500">de la démission au premier salaire</span>
             </h1>
             <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mb-8">

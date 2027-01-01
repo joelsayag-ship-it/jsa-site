@@ -6,14 +6,14 @@ const SLUG = "cumul-are-arce-acre";
 const PAGE_URL = `${SITE_URL}${urlChapitre(SLUG)}`;
 
 export const metadata: Metadata = {
-  title: "ARE, ARCE, ACRE : ce qui se cumule en micro, EURL ou SASU (2026)",
+  title: "ARE, ARCE, ACRE : ce qui se cumule en micro, EURL ou SASU (2027)",
   description:
-    "Tableau de compatibilité 2026 : ARE et création d'entreprise, ARCE, ACRE, salaire et dividendes en micro-entreprise, EURL et SASU. Règles vérifiées sur France Travail et l'Urssaf.",
+    "Tableau de compatibilité 2027 : ARE et création d'entreprise, ARCE, ACRE, salaire et dividendes en micro-entreprise, EURL et SASU. Règles vérifiées sur France Travail et l'Urssaf.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "ARE, ARCE, ACRE, salaire, dividendes : ce qui se cumule selon votre statut",
     description:
-      "Le tableau de compatibilité entre aides à la création et statuts : micro-entreprise, EURL, SASU. Règles 2026.",
+      "Le tableau de compatibilité entre aides à la création et statuts : micro-entreprise, EURL, SASU. Règles 2027.",
     url: PAGE_URL,
     type: "article",
   },
@@ -76,7 +76,7 @@ export default function Page() {
       chapo={
         <p>
           Allocation chômage, capital ARCE, exonération ACRE, salaire de dirigeant, dividendes : tout ne se cumule pas,
-          et la réponse dépend du statut choisi. Voici la carte complète, à jour des changements de 2025 et 2026.
+          et la réponse dépend du statut choisi. Voici la carte complète, à jour des changements de 2025 et 2026, toujours applicables en 2027.
         </p>
       }
     >
@@ -177,9 +177,9 @@ export default function Page() {
             <Pastille key="s2" v="sous">Avec l&apos;ACRE</Pastille>,
           ],
           [
-            "ACRE 2026",
+            "ACRE 2027",
             "Taux de cotisation à 75 % du taux normal jusqu'à la fin du 3e trimestre civil (créations depuis le 1er juillet 2026)",
-            "25 % d'exonération si le revenu ne dépasse pas 36 045 €, dégressive jusqu'à 48 060 €",
+            "25 % d'exonération si le revenu ne dépasse pas 36 675 € en 2027, dégressive jusqu'à 48 900 €",
             "25 % d'exonération des cotisations salariales et patronales, seulement si un salaire est versé",
           ],
           [
@@ -195,7 +195,7 @@ export default function Page() {
             "Non pour le mandat (sauf vrai contrat de travail distinct)",
           ],
         ]}
-        legende="Règles en vigueur au 4 novembre 2026. Plafond de 60 % : fins de contrat de travail (ou procédures de licenciement engagées) depuis le 1er avril 2025."
+        legende="Règles en vigueur au 1er janvier 2027. Plafond de 60 % : fins de contrat de travail (ou procédures de licenciement engagées) depuis le 1er avril 2025."
       />
 
       <H2 id="micro">Micro-entreprise : le chiffre d&apos;affaires après abattement</H2>
@@ -216,7 +216,7 @@ export default function Page() {
           cotisation à 75 % du taux normal (contre 50 % auparavant), jusqu&apos;à la fin du 3e trimestre civil qui suit
           le début d&apos;activité. Exemple donné par l&apos;administration : 15,9 % au lieu de 21,2 % pour une activité
           de services commerciale. Demande sous 60 jours, voir le chapitre{" "}
-          <A href={urlChapitre("acre")}>ACRE 2026</A>.
+          <A href={urlChapitre("acre")}>ACRE 2027</A>.
         </p>
       </Encart>
 

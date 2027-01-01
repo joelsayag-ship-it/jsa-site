@@ -378,7 +378,7 @@ export default function ExpertComptableConsultantInformatiquePage() {
               {[
                 { label: "Guide du freelance IT", href: "/blog/expert-comptable-consultant-it-developpeur-freelance" },
                 { label: "Fixer son TJM", href: "/blog/fixer-son-tjm-freelance-methode-calcul" },
-                { label: "SASU ou EURL en 2026", href: "/blog/sasu-ou-eurl-quel-statut-choisir-2026" },
+                { label: "SASU ou EURL en 2027", href: "/blog/sasu-ou-eurl-quel-statut-choisir-2026" },
                 { label: "Portage ou société", href: "/blog/portage-salarial-ou-societe-freelance-comment-choisir" },
                 { label: "ARE, ARCE et ACRE", href: "/devenir-freelance/are-ou-arce" },
                 { label: "Attestation de chiffre d'affaires", href: "/attestation-expert-comptable/chiffre-affaires" },

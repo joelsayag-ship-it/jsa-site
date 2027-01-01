@@ -8,12 +8,12 @@ import * as calculs from "@/lib/devenir-freelance/calculs";
 const URL_PAGE = "https://www.jsaexpertise.com/ressources/simulateur-are-arce";
 
 export const metadata: Metadata = {
-  title: "ARE ou ARCE : simulateur 2026 pour créateur d'entreprise",
+  title: "ARE ou ARCE : simulateur 2027 pour créateur d'entreprise",
   description:
     "Simulateur ARE ou ARCE : capital ARCE, cumul de l'ARE avec vos revenus de micro, SASU ou EURL et plafond de 60 %. Comparez sur 24 mois. Gratuit.",
   alternates: { canonical: URL_PAGE },
   openGraph: {
-    title: "ARE ou ARCE : le simulateur 2026",
+    title: "ARE ou ARCE : le simulateur 2027",
     description:
       "Garder son chômage ou le prendre en capital ? Comparez l'ARE maintenue et l'ARCE avec vos droits et vos revenus prévus.",
     url: URL_PAGE,
@@ -86,7 +86,7 @@ export default function PageSimulateurAreArce() {
               Retour aux ressources
             </Link>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#0081A5] leading-[1.1] tracking-tight mb-4">
-              ARE ou ARCE :<br />le simulateur 2026
+              ARE ou ARCE :<br />le simulateur 2027
             </h1>
             <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-3xl mb-3">
               ARE ou ARCE, que choisir quand on crée son entreprise en étant indemnisé ? Saisissez votre allocation
@@ -95,7 +95,7 @@ export default function PageSimulateurAreArce() {
               {HORIZON} mois.
             </p>
             <p className="text-xs text-gray-500">
-              Formules publiées par l&apos;Unédic et France Travail · règles en vigueur en décembre 2026 · fins de
+              Formules publiées par l&apos;Unédic et France Travail · règles en vigueur au 1er janvier 2027 · fins de
               contrat depuis le 1er avril 2025
             </p>
           </div>
@@ -176,7 +176,7 @@ export default function PageSimulateurAreArce() {
                   Avec un démarrage plus lent (rien les trois premiers mois, 2 000 € par mois ensuite, puis 5 000 €), le
                   même profil toucherait {fmt(resultat.are12)} d&apos;ARE la première année : c&apos;est le résultat
                   affiché par défaut dans le simulateur. Ces montants sont calculés au moment de la publication de la
-                  page, avec les règles 2026.
+                  page, avec les règles en vigueur au 1er janvier 2027.
                 </p>
               </div>
             </div>
@@ -239,7 +239,7 @@ export default function PageSimulateurAreArce() {
               </Link>{" "}
               et consultez le chapitre sur l&apos;
               <Link href="/devenir-freelance/acre" className={lien}>
-                ACRE en 2026
+                ACRE en 2027
               </Link>
               . Pour justifier vos revenus de dirigeant auprès de France Travail, nous établissons des{" "}
               <Link href="/attestation-expert-comptable/france-travail" className={lien}>
@@ -258,7 +258,7 @@ export default function PageSimulateurAreArce() {
               {
                 "@context": "https://schema.org",
                 "@type": "WebApplication",
-                name: "Simulateur ARE ou ARCE 2026",
+                name: "Simulateur ARE ou ARCE 2027",
                 url: URL_PAGE,
                 description:
                   "Simulateur gratuit pour comparer le maintien de l'ARE et le capital ARCE lors d'une création d'entreprise : cumul avec les revenus, plafond de 60 %, versements.",

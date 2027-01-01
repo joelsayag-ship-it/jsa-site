@@ -150,7 +150,7 @@ export default function PageSimulateurSasuEurl() {
               >
                 mon-entreprise.urssaf.fr
               </a>
-              ) · règles en vigueur au 1er juillet 2026
+              ) · règles Urssaf au 1er juillet 2026 (modèles 2027 en attente de publication)
             </p>
           </div>
         </section>

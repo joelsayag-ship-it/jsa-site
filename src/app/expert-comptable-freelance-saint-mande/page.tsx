@@ -100,7 +100,7 @@ export default function SaintMandePage() {
         },
         {
           q: "Comment se rémunérer en SASU : salaire ou dividendes ?",
-          a: "Le salaire supporte des cotisations sociales mais ouvre des droits (retraite, prévoyance). Les dividendes sont soumis en 2026 au prélèvement forfaitaire unique de 31,4 %, sauf option pour le barème. Le bon dosage dépend de vos revenus et de vos projets : notre chapitre [rémunération en SASU et en EURL](/devenir-freelance/remuneration-sasu-eurl) détaille les règles.",
+          a: "Le salaire supporte des cotisations sociales mais ouvre des droits (retraite, prévoyance). Les dividendes sont soumis en 2027 au prélèvement forfaitaire unique de 31,4 %, sauf option pour le barème. Le bon dosage dépend de vos revenus et de vos projets : notre chapitre [rémunération en SASU et en EURL](/devenir-freelance/remuneration-sasu-eurl) détaille les règles.",
         },
         {
           q: "Combien coûte un expert-comptable à Saint-Mandé ?",

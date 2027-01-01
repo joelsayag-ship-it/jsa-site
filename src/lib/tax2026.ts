@@ -3,9 +3,9 @@
  * version simplifiée.
  *
  * - Impôt 2026 : paramètres de la loi de finances pour 2026.
- * - Impôt 2027 : paramètres du projet de loi de finances pour 2027 (n° 3210,
- *   déposé le 01/10/2026, article 2 : revalorisation de 2,1 %). PROVISOIRE :
- *   à remplacer par les montants de la loi promulguée (fin décembre 2026).
+ * - Impôt 2027 : paramètres de la loi n° 2026-1330 du 30/12/2026 de finances pour 2027,
+ *   publiée au Journal officiel du 31/12/2026 (article 2 : limites des tranches relevées de 2,2 %,
+ *   plafond du quotient familial 1 847 €, décote 915 € / 1 513 €). Vérifiés le 01/01/2027.
  *
  * Toutes les fonctions exportées ici sont pures : aucun effet de bord,
  * pas d'accès React, pas de DOM. Elles sont conçues pour être testables
@@ -128,15 +128,15 @@ export const PARAMETRES: Record<AnneeImpot, ParametresImpot> = {
   2027: {
     annee: 2027,
     anneeRevenus: 2026,
-    statut: "projet",
+    statut: "loi",
     brackets: [
-      { min: 0, max: 11_844, rate: 0 },
-      { min: 11_844, max: 30_200, rate: 0.11 },
-      { min: 30_200, max: 86_353, rate: 0.3 },
-      { min: 86_353, max: 185_737, rate: 0.41 },
-      { min: 185_737, max: Infinity, rate: 0.45 },
+      { min: 0, max: 11_855, rate: 0 },
+      { min: 11_855, max: 30_230, rate: 0.11 },
+      { min: 30_230, max: 86_438, rate: 0.3 },
+      { min: 86_438, max: 185_919, rate: 0.41 },
+      { min: 185_919, max: Infinity, rate: 0.45 },
     ],
-    plafondDemiPart: 1845,
+    plafondDemiPart: 1847,
     decote: { forfaitCelib: 915, forfaitCouple: 1513, taux: 0.4525 },
   },
 };

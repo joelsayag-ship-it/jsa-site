@@ -150,9 +150,9 @@ export default function CreationSocietePage() {
       liens={[
         { label: "Expert-comptable freelance", href: "/expert-comptable-freelance" },
         { label: "Guide : devenir freelance", href: "/devenir-freelance" },
-        { label: "SASU ou EURL en 2026", href: "/blog/sasu-ou-eurl-quel-statut-choisir-2026" },
+        { label: "SASU ou EURL en 2027", href: "/blog/sasu-ou-eurl-quel-statut-choisir-2026" },
         { label: "Simulateur TJM en salaire net", href: "/ressources/simulateur-tjm-salaire-net" },
-        { label: "ACRE 2026", href: "/devenir-freelance/acre" },
+        { label: "ACRE 2027", href: "/devenir-freelance/acre" },
         { label: "Compte bancaire pro", href: "/blog/compte-bancaire-pro-freelance-micro-sasu-eurl" },
       ]}
       contact={{

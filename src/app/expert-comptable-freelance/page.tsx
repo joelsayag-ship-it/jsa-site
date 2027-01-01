@@ -568,7 +568,7 @@ export default function ExpertComptableFreelancePage() {
                 { label: "Créer sa société", href: "/blog/comment-creer-sa-societe-2026" },
                 { label: "Simulateur impôt 2027", href: "/simulateur-impot-revenu" },
                 { label: "Simulateur SASU ou EURL", href: "/ressources/simulateur-sasu-eurl" },
-                { label: "SASU ou EURL 2026", href: "/blog/sasu-ou-eurl-quel-statut-choisir-2026" },
+                { label: "SASU ou EURL 2027", href: "/blog/sasu-ou-eurl-quel-statut-choisir-2026" },
                 { label: "Optimiser sa rémunération", href: "/blog/optimiser-remuneration-sasu-salaire-dividendes" },
                 { label: "Passer salarié à freelance", href: "/devenir-freelance" },
                 { label: "Coût expert-comptable", href: "/blog/combien-coute-expert-comptable-freelance" },

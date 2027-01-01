@@ -46,8 +46,8 @@ const FAQS = [
     a: "Cela dépend du bénéfice. Les dividendes ne supportent pas de cotisations sociales en SASU, mais ils sont prélevés sur le bénéfice après impôt sur les sociétés et supportent la flat tax de 31,4 %. Le salaire coûte plus cher en cotisations, mais il est déductible du résultat. Dans nos simulations, un salaire de base complété par des dividendes laisse souvent plus qu'une rémunération 100 % salaire ou 100 % dividendes, surtout quand le salaire ramène le bénéfice imposé sous 42 500 €, le plafond du taux réduit d'IS à 15 %.",
   },
   {
-    q: "Quel est le taux de la flat tax sur les dividendes en 2026 ?",
-    a: "31,4 % : 12,8 % d'impôt sur le revenu et 18,6 % de prélèvements sociaux. La hausse de 1,4 point de la CSG sur les revenus du capital s'applique depuis le 1er janvier 2026. Vous pouvez opter pour le barème progressif, avec un abattement de 40 %, ce qui peut être intéressant si votre taux marginal d'imposition est faible. Le simulateur retient la flat tax.",
+    q: "Quel est le taux de la flat tax sur les dividendes en 2027 ?",
+    a: "31,4 % : 12,8 % d'impôt sur le revenu et 18,6 % de prélèvements sociaux. La hausse de 1,4 point de la CSG sur les revenus du capital s'applique depuis le 1er janvier 2026 et le taux est inchangé en 2027. Vous pouvez opter pour le barème progressif, avec un abattement de 40 %, ce qui peut être intéressant si votre taux marginal d'imposition est faible. Le simulateur retient la flat tax.",
   },
   {
     q: "Les dividendes valident-ils des trimestres de retraite ?",
@@ -111,7 +111,7 @@ export default function PageSimulateurSalaireDividendes() {
               >
                 mon-entreprise.urssaf.fr
               </a>
-              ) · règles en vigueur au 1er juillet 2026 · flat tax de 31,4 %
+              ) · règles Urssaf au 1er juillet 2026 (modèles 2027 en attente de publication) · flat tax de 31,4 % en 2027
             </p>
           </div>
         </section>

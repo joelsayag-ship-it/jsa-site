@@ -555,6 +555,11 @@ export default function IncomeTaxSimulator2026() {
               personnalisée. Certains cas particuliers ne sont pas pris en
               compte.
             </p>
+            <p>
+              Retraités : la loi de finances pour 2027 plafonne l&apos;abattement de 10 % sur les pensions à 1 000 € par
+              foyer. Le simulateur applique 10 % sans ce plafond : il surestime l&apos;abattement au-delà de 10 000 € de
+              pensions.
+            </p>
             <p>Les montants doivent être saisis en euros annuels.</p>
           </div>
         </div>

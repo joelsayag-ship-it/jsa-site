@@ -42,7 +42,7 @@ const NAV_ITEMS = [
       {
         label: "Guide : devenir freelance",
         href: "/devenir-freelance",
-        desc: "Chômage, ARE ou ARCE, ACRE, statut, salaire et dividendes : le parcours 2026",
+        desc: "Chômage, ARE ou ARCE, ACRE, statut, salaire et dividendes : le parcours 2027",
         highlight: true,
       },
       {
@@ -268,7 +268,7 @@ export default function Header() {
                             <span className="bg-red-600 text-white text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full">
                               Nouveau
                             </span>
-                            <span className="text-lg font-extrabold text-red-700">Guide : devenir freelance en 2026</span>
+                            <span className="text-lg font-extrabold text-red-700">Guide : devenir freelance en 2027</span>
                           </p>
                           <p className="text-sm text-gray-600 mt-1">
                             Chômage, ACRE, statut, salaire et dividendes : le parcours complet, étape par étape.

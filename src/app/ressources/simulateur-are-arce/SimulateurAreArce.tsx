@@ -161,7 +161,7 @@ export default function SimulateurAreArce({ resultatInitial }: { resultatInitial
           </fieldset>
           <p className="text-xs text-gray-500">
             Hypothèses : fin de contrat depuis le 1er avril 2025 (plafond de cumul de 60 %), ACRE obtenue, mois de 30
-            jours, sans dégressivité ni revalorisation, règles 2026.
+            jours, sans dégressivité ni revalorisation, règles en vigueur au 1er janvier 2027.
           </p>
         </div>
 

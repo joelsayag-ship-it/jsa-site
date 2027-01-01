@@ -6,24 +6,25 @@
  *   (page ARCE, exemple 40 € x 518 j x 60 % puis 3 % de retraite complémentaire).
  * - Impôt sur les sociétés : 15 % jusqu'à 42 500 € de bénéfice, 25 % au-delà
  *   (art. 219 du CGI, fiche service-public F23575).
- * - Dividendes : PFU de 31,4 % en 2026 (12,8 % d'impôt + 18,6 % de prélèvements sociaux).
+ * - Dividendes : PFU de 31,4 % en 2026 et en 2027 (12,8 % d'impôt + 18,6 % de prélèvements sociaux,
+ *   inchangés par la LFSS pour 2027).
  * - Cotisations et impôt sur la rémunération : moteur publicodes et modèles de l'Urssaf
  *   (voir src/lib/urssaf/README.md), calculés au moment du build.
  *
- * Paramètres vérifiés le 4 novembre 2026.
+ * Paramètres vérifiés le 1er janvier 2027 (PASS 2027 : arrêté du 18 novembre 2026).
  */
 import Engine from "publicodes";
 import modeleAS from "@/lib/urssaf/modele-as.json";
 import modeleTI from "@/lib/urssaf/modele-ti.json";
 import { OPTIONS_MOTEUR, SAISIE_PAR_DEFAUT, calculerEURL, calculerSASU, type ResultatStatut } from "@/lib/urssaf/comparateur";
 
-/* ── Paramètres officiels 2026 ──────────────────────────────────────────── */
+/* ── Paramètres officiels 2026-2027 ──────────────────────────────────────────── */
 
 export const PASS_2026 = 48_060;
 export const PASS_2027 = 48_900;
-/** Acre hors micro : exonération de 25 % jusqu'à 75 % du PASS, dégressive jusqu'au PASS. */
-export const ACRE_SEUIL_TOTAL = 36_045;
-export const ACRE_SEUIL_FIN = 48_060;
+/** Acre hors micro : exonération de 25 % jusqu'à 75 % du PASS, dégressive jusqu'au PASS (valeurs 2027). */
+export const ACRE_SEUIL_TOTAL = 36_675;
+export const ACRE_SEUIL_FIN = 48_900;
 
 export const ARCE_TAUX = 0.6;
 /** Retenue de 3 % au titre de la retraite complémentaire (exemple France Travail). */

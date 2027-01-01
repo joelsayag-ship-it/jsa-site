@@ -325,7 +325,7 @@ export default function SimulateurTjm({ resultatInitial }: { resultatInitial?: R
                   {resultat.micro.plafondDepasse && (
                     <p className="mt-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm p-4">
                       Avec {fmt(ca)}{" "}de chiffre d&apos;affaires, vous dépassez le plafond de la micro-entreprise (
-                      {fmt(MICRO_PLAFOND_SERVICES)}{" "}par an en 2026) : le régime n&apos;est plus possible après deux années de
+                      {fmt(MICRO_PLAFOND_SERVICES)}{" "}par an de 2026 à 2028) : le régime n&apos;est plus possible après deux années de
                       dépassement. Le résultat micro est donné à titre indicatif.
                     </p>
                   )}

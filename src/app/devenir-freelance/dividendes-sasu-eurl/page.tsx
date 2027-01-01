@@ -13,13 +13,13 @@ const SLUG = "dividendes-sasu-eurl";
 const PAGE_URL = `${SITE_URL}${urlChapitre(SLUG)}`;
 
 export const metadata: Metadata = {
-  title: "Dividendes SASU et EURL 2026 : flat tax 31,4 %, cotisations, calcul",
+  title: "Dividendes SASU et EURL 2027 : flat tax 31,4 %, cotisations, calcul",
   description:
-    "Dividendes en 2026 : PFU de 31,4 %, option pour le barème, dispense d'acompte avant le 30 novembre, cotisations en EURL au-delà de 10 %, salaire ou dividendes chiffrés.",
+    "Dividendes en 2027 : PFU de 31,4 %, option pour le barème, dispense d'acompte avant le 30 novembre, cotisations en EURL au-delà de 10 %, salaire ou dividendes chiffrés.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Dividendes en SASU et en EURL : flat tax à 31,4 %, cotisations et calcul",
-    description: "Ce qui a changé en 2026 et ce que rapportent vraiment les dividendes face au salaire.",
+    description: "Les taux 2027, ce qui a changé en 2026 et ce que rapportent vraiment les dividendes face au salaire.",
     url: PAGE_URL,
     type: "article",
   },
@@ -51,8 +51,8 @@ const EX_DIV = 10_000;
 
 const FAQS: Faq[] = [
   {
-    q: "Quel est le taux de la flat tax sur les dividendes en 2026 ?",
-    a: "31,4 % : 12,8 % d'impôt sur le revenu et 18,6 % de prélèvements sociaux (CSG 10,6 %, CRDS 0,5 %, prélèvement de solidarité 7,5 %). La loi de financement de la Sécurité sociale pour 2026 a relevé la CSG de 1,4 point sur ces revenus au 1er janvier 2026 ; le taux global était de 30 % auparavant.",
+    q: "Quel est le taux de la flat tax sur les dividendes en 2027 ?",
+    a: "31,4 % : 12,8 % d'impôt sur le revenu et 18,6 % de prélèvements sociaux (CSG 10,6 %, CRDS 0,5 %, prélèvement de solidarité 7,5 %). La loi de financement de la Sécurité sociale pour 2026 a relevé la CSG de 1,4 point sur ces revenus au 1er janvier 2026 ; le taux global était de 30 % auparavant. La loi de financement de la Sécurité sociale pour 2027 ne modifie pas ce taux.",
   },
   {
     q: "Faut-il opter pour le barème progressif ?",
@@ -60,7 +60,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Peut-on éviter l'acompte de 12,8 % prélevé au versement ?",
-    a: "Oui, si votre revenu fiscal de référence de l'avant-dernière année est inférieur à 50 000 € (personne seule) ou 75 000 € (couple). Il faut remettre une attestation sur l'honneur à la société (ou à la banque qui paie) au plus tard le 30 novembre de l'année précédant le versement : avant le 30 novembre 2026 pour des dividendes versés en 2027.",
+    a: "Oui, si votre revenu fiscal de référence de l'avant-dernière année est inférieur à 50 000 € (personne seule) ou 75 000 € (couple). Il faut remettre une attestation sur l'honneur à la société (ou à la banque qui paie) au plus tard le 30 novembre de l'année précédant le versement : avant le 30 novembre 2027 pour des dividendes versés en 2028, au vu du revenu fiscal de référence 2026.",
   },
   {
     q: "Les dividendes d'EURL sont-ils soumis aux cotisations sociales ?",
@@ -73,7 +73,7 @@ const FAQS: Faq[] = [
 ];
 
 const PLAN = [
-  { id: "fiscalite-2026", label: "La fiscalité des dividendes en 2026" },
+  { id: "fiscalite-2026", label: "La fiscalité des dividendes en 2027" },
   { id: "bareme", label: "Flat tax ou barème" },
   { id: "acompte", label: "L'acompte de 12,8 % et la dispense" },
   { id: "eurl-10", label: "EURL : le seuil de 10 %" },
@@ -104,19 +104,19 @@ export default function Page() {
       ]}
       chapo={
         <p>
-          Les dividendes sont la deuxième façon de sortir l&apos;argent de votre société. En 2026, la flat tax est passée
-          à 31,4 %, et les règles restent très différentes entre SASU et EURL. Taux, options, calendrier et comparaison
+          Les dividendes sont la deuxième façon de sortir l&apos;argent de votre société. La flat tax est passée à 31,4 %
+          en 2026 et reste à ce niveau en 2027, et les règles restent très différentes entre SASU et EURL. Taux, options, calendrier et comparaison
           chiffrée avec le salaire.
         </p>
       }
     >
-      <H2 id="fiscalite-2026">La fiscalité des dividendes en 2026</H2>
+      <H2 id="fiscalite-2026">La fiscalité des dividendes en 2027</H2>
       <P>
         Les dividendes sont prélevés sur le bénéfice <strong>après impôt sur les sociétés</strong>. Ils supportent
         ensuite, chez vous, le prélèvement forfaitaire unique (PFU, ou « flat tax ») :
       </P>
       <Tableau
-        entetes={["Composante", "Taux 2026", "Taux 2025"]}
+        entetes={["Composante", "Taux 2026 et 2027", "Taux 2025"]}
         lignes={[
           ["Impôt sur le revenu", "12,8 %", "12,8 %"],
           ["CSG", "10,6 %", "9,2 %"],
@@ -124,7 +124,7 @@ export default function Page() {
           ["Prélèvement de solidarité", "7,5 %", "7,5 %"],
           [<strong key="t">Total (PFU)</strong>, <strong key="t1">31,4 %</strong>, "30 %"],
         ]}
-        legende="Hausse de la CSG de 1,4 point sur les revenus du capital au 1er janvier 2026 (article 12 de la loi n° 2025-1403 du 30 décembre 2025). Les revenus fonciers et l'assurance-vie restent à 17,2 % de prélèvements sociaux."
+        legende="Hausse de la CSG de 1,4 point sur les revenus du capital au 1er janvier 2026 (article 12 de la loi n° 2025-1403 du 30 décembre 2025). Taux inchangés en 2027. Les revenus fonciers et l'assurance-vie restent à 17,2 % de prélèvements sociaux."
       />
       <Encart type="exemple" titre={`${euros(EX_DIV)} de dividendes bruts en SASU`}>
         <p>
@@ -169,11 +169,12 @@ export default function Page() {
         d&apos;impôt (le prélèvement forfaitaire non libératoire) en plus des 18,6 % de prélèvements sociaux.
         L&apos;acompte s&apos;impute sur l&apos;impôt de l&apos;année suivante ; l&apos;excédent vous est remboursé.
       </P>
-      <Encart type="attention" titre="Date limite : 30 novembre 2026">
+      <Encart type="attention" titre="Prochaine date limite : 30 novembre 2027">
         <p>
-          Si votre revenu fiscal de référence 2025 est inférieur à 50 000 € (personne seule) ou 75 000 € (couple), vous
-          pouvez être dispensé de cet acompte pour les dividendes versés en 2027. Il faut remettre une attestation sur
-          l&apos;honneur à la société au plus tard le 30 novembre 2026.
+          Si votre revenu fiscal de référence 2026 est inférieur à 50 000 € (personne seule) ou 75 000 € (couple), vous
+          pouvez être dispensé de cet acompte pour les dividendes versés en 2028. Il faut remettre une attestation sur
+          l&apos;honneur à la société au plus tard le 30 novembre 2027. Pour les dividendes versés en 2027, la date
+          limite était le 30 novembre 2026.
         </p>
       </Encart>
 
@@ -229,7 +230,7 @@ export default function Page() {
             <strong key="t">{euros(s.totalNet)}</strong>,
             String(s.trimestres),
           ])}
-          legende="Cotisations et impôt sur la rémunération : moteur et modèles officiels de l'Urssaf (règles au 1er juillet 2026), activité libérale, célibataire sans enfant, hors ACRE. IS à 15 % jusqu'à 42 500 € puis 25 %. Réserve légale de 5 % du bénéfice dans la limite de 10 % du capital. Dividendes au PFU de 31,4 %. En SASU, la rémunération indiquée est le coût total du salaire pour la société. En EURL, les cotisations sur la part des dividendes au-delà de 10 % du capital sont calculées avec le même moteur, en ajoutant cette part au revenu du gérant (estimation)."
+          legende="Cotisations et impôt sur la rémunération : moteur et modèles officiels de l'Urssaf (règles au 1er juillet 2026, modèles 2027 pas encore publiés), activité libérale, célibataire sans enfant, hors ACRE. IS à 15 % jusqu'à 42 500 € puis 25 %. Réserve légale de 5 % du bénéfice dans la limite de 10 % du capital. Dividendes au PFU de 31,4 %. En SASU, la rémunération indiquée est le coût total du salaire pour la société. En EURL, les cotisations sur la part des dividendes au-delà de 10 % du capital sont calculées avec le même moteur, en ajoutant cette part au revenu du gérant (estimation)."
         />
       ) : (
         <P>Les exemples chiffrés sont momentanément indisponibles.</P>
@@ -289,7 +290,7 @@ export default function Page() {
       <Encart type="retenir" titre="Très hauts revenus">
         <p>
           Au-delà de 250 000 € de revenu fiscal de référence (500 000 € pour un couple), la contribution différentielle
-          sur les hauts revenus impose un taux minimal de 20 %, reconduite par la loi de finances pour 2026.
+          sur les hauts revenus impose un taux minimal de 20 %. La loi de finances pour 2026 l&apos;a prorogée tant que le déficit public reste supérieur à 3 % du PIB.
         </p>
       </Encart>
 

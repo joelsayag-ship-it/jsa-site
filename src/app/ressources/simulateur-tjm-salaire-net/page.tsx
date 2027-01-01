@@ -93,7 +93,7 @@ const FAQS = [
   },
   {
     q: "La micro-entreprise est-elle possible avec mon TJM ?",
-    a: `En activité libérale, la micro-entreprise est limitée à ${MICRO_PLAFOND_SERVICES.toLocaleString("fr-FR")} € de chiffre d'affaires par an en 2026. À 500 € par jour, il est dépassé dès 168 jours facturés. Au-delà, on sort du régime après deux années de dépassement. La micro-entreprise ne permet pas non plus de déduire ses frais réels : ils restent à votre charge.`,
+    a: `En activité libérale, la micro-entreprise est limitée à ${MICRO_PLAFOND_SERVICES.toLocaleString("fr-FR")} € de chiffre d'affaires par an de 2026 à 2028. À 500 € par jour, il est dépassé dès 168 jours facturés. Au-delà, on sort du régime après deux années de dépassement. La micro-entreprise ne permet pas non plus de déduire ses frais réels : ils restent à votre charge.`,
   },
   {
     q: "Le TJM est-il hors taxes ?",
@@ -149,7 +149,7 @@ export default function PageSimulateurTjm() {
               visez, il vous donne le TJM à facturer.
             </p>
             <p className="text-sm text-gray-500">
-              Cotisations et impôt calculés avec le moteur officiel de l&apos;Urssaf · Règles vérifiées le 12 novembre 2026
+              Cotisations et impôt calculés avec le moteur officiel de l&apos;Urssaf · Règles au 1er juillet 2026, modèles 2027 en attente de publication
             </p>
           </div>
         </section>
@@ -204,7 +204,7 @@ export default function PageSimulateurTjm() {
               </div>
               <p className="text-xs text-gray-500 mt-2">
                 Net par mois, après cotisations, frais et impôt sur le revenu. Micro-entreprise : plafond de{" "}
-                {fmt(MICRO_PLAFOND_SERVICES)}{" "}de chiffre d&apos;affaires en 2026. EURL à l&apos;impôt sur les sociétés et
+                {fmt(MICRO_PLAFOND_SERVICES)}{" "}de chiffre d&apos;affaires par an de 2026 à 2028. EURL à l&apos;impôt sur les sociétés et
                 SASU : tout le bénéfice versé en rémunération.
               </p>
               {ex500 && (
@@ -310,7 +310,7 @@ export default function PageSimulateurTjm() {
               <p className="text-sm text-gray-700">
                 Chômage, ARE ou ARCE, ACRE, salaire et dividendes : notre{" "}
                 <Link href="/devenir-freelance" className="text-red-700 font-semibold underline underline-offset-2">
-                  guide pour devenir freelance en 2026
+                  guide pour devenir freelance en 2027
                 </Link>{" "}
                 détaille ce qui change selon le statut, avec des exemples chiffrés.
               </p>

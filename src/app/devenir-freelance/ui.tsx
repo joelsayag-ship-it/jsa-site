@@ -88,7 +88,7 @@ export function A({ href, children }: { href: string; children: React.ReactNode 
 const STYLES_ENCART = {
   retenir: { cadre: "bg-turquoise-50 border-turquoise-200", titre: "text-turquoise-800", defaut: "À retenir" },
   attention: { cadre: "bg-orange-50 border-orange-200", titre: "text-orange-800", defaut: "Attention" },
-  nouveau: { cadre: "bg-amber-50 border-amber-200", titre: "text-amber-800", defaut: "Nouveau en 2026" },
+  nouveau: { cadre: "bg-amber-50 border-amber-200", titre: "text-amber-800", defaut: "Nouveau" },
   exemple: { cadre: "bg-white border-gray-200 shadow-sm", titre: "text-gray-900", defaut: "Exemple chiffré" },
 } as const;
 
